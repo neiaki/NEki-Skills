@@ -35,18 +35,22 @@ Jika kedua agent berbagi folder skill, cukup salin sekali ke sumber bersama.
 
 > $neki-frontend Review halaman ini tanpa mengubah kode. Cari bagian yang terasa generik, lalu uji keyboard dan kondisi tanpa hasil.
 
-Ada 20 pemeriksaan inti dan 80 pemeriksaan sesuai kebutuhan. Mulai dari [panduan utama](skills/neki-frontend/SKILL.md), lalu pilih modul yang relevan.
+> $neki-frontend Audit form Laravel Blade dan Bootstrap ini. Pertahankan stack yang ada dan cek validasi server.
 
-| Poin | Modul |
+> $neki-frontend Pilih cara membuat situs dokumentasi dengan 80 artikel Markdown untuk hosting statis. Bandingkan dua opsi dan jelaskan konsekuensinya.
+
+> $neki-frontend Audit editor JavaFX ini. Uji simpan gagal, perubahan ukuran jendela dan navigasi keyboard.
+
+Mulai dari [panduan utama](skills/neki-frontend/SKILL.md). Satu skill mencakup web, desktop native dan hybrid. Agen memilih aturan berdasarkan toolkit, tugas dan fitur layar.
+
+Skill ini tidak mensyaratkan bahasa, framework, runtime atau pustaka CSS tertentu. Pada proyek yang sudah ada, ikuti stack layar yang diubah. Untuk proyek baru, pertimbangkan hosting, konten dan interaktivitas. Misalnya, halaman portabel cukup dengan HTML/CSS, dokumentasi bisa memakai Astro, dan aplikasi transaksi bisa memakai template server atau framework aplikasi sesuai kebutuhan tim. Lihat [contoh web](skills/neki-frontend/references/checklist-100.md#adapter-web) dan [contoh desktop](skills/neki-frontend/references/checklist-100.md#adapter-desktop).
+
+| Referensi | Isi |
 |---|---|
-| 01–20 | [Tugas, anti-AI-slop dan akses dasar](skills/neki-frontend/SKILL.md) |
-| 21–40 | [Visual dan konten](skills/neki-frontend/references/visual.md) |
-| 41–60 | [Interaksi dan formulir](skills/neki-frontend/references/interaksi.md) |
-| 61–80 | [Motion dan data](skills/neki-frontend/references/motion-data.md) |
-| 81–100 | [Keandalan dan performa](skills/neki-frontend/references/keandalan.md) |
+| [Checklist](skills/neki-frontend/references/checklist-100.md) | 100 ID dasar, 40 pemeriksaan lanjutan dan 15 pemeriksaan desktop serta hybrid |
+| [Anti-AI-slop](skills/neki-frontend/references/anti-slop-banlist.md) | Contoh sebelum dan sesudah untuk visual, copy dan motion |
+| [Template QA](skills/neki-frontend/references/qa-audit-template.md) | Matriks uji, bukti per ID dan cara melaporkan pemeriksaan yang terhalang |
 
 ## Kebutuhan
 
-Skill ini berisi Markdown. Audit interaksi memerlukan aplikasi yang bisa dijalankan dan akses browser. Dari screenshot saja, agent hanya bisa menilai bagian yang terlihat.
-
-Struktur repo terinspirasi dari [tstack](https://github.com/t3dotgg/tstack).
+Skill ini berisi Markdown. Audit interaksi memerlukan aplikasi yang bisa dijalankan di browser atau sistem operasi sasaran. Dari screenshot saja, agent hanya bisa menilai bagian yang terlihat.
