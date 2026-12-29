@@ -23,7 +23,7 @@ class Checks(unittest.TestCase):
     def test_markup(self):
         source = self.root / "app.tsx"
         source.write_text("""<div
- onClick={() => {}}>Rahasia123</div>
+ onClick={() => {}}>Secret123</div>
 <span onClick={save}>Save</span>
 <a href="#" target="_blank">Link</a>
 """, encoding="utf-8")
@@ -33,9 +33,10 @@ class Checks(unittest.TestCase):
         for rule in ["stub", "hash-link", "blank-rel"]:
             self.assertIn(rule, result.stdout)
         self.assertIn("app.tsx:4:", result.stdout)
-        self.assertNotIn("Rahasia123", result.stdout)
+        self.assertNotIn("Secret123", result.stdout)
 
     def test_styles_and_copy(self):
+        # Indonesian marketing copy exercises multilingual detection.
         page = self.root / "card.vue"
         page.write_text("""<h2 class="focus:outline-none overflow-x-hidden">Solusi Terpadu Masa Depan</h2>
 <style>.hero {color: #aBcD12}</style>""", encoding="utf-8")

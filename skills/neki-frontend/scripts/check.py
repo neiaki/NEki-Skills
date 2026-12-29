@@ -21,12 +21,12 @@ def check(root):
     for name in FILES:
         file = root / name
         if not file.is_file():
-            yield f"File hilang: {name}"
+            yield f"Missing file: {name}"
         elif file.suffix == ".md":
             docs[file] = file.read_text(encoding="utf-8")
     entry = docs.get(root / "SKILL.md", "")
     if len(entry.splitlines()) >= 250:
-        yield "SKILL.md harus di bawah 250 baris"
+        yield "SKILL.md must be under 250 lines"
     p0 = []
     for file, text in docs.items():
         name = file.relative_to(root).as_posix()
@@ -34,13 +34,13 @@ def check(root):
         expected = [f"FE-{n:03}" for n in SECTIONS.get(name, ())]
         ids = [key for key, _ in rules]
         if ids != expected:
-            yield (f"{name}: periksa urutan, hilang {Counter(expected)-Counter(ids)}, "
-                   f"berlebih {Counter(ids)-Counter(expected)}")
+            yield (f"{name}: check order, missing {Counter(expected)-Counter(ids)}, "
+                   f"extra {Counter(ids)-Counter(expected)}")
         p0.extend(key for key, priority in rules if priority == "P0")
     gates = GATE.findall(entry)
     if len(p0) != 32 or Counter(p0) != Counter(gates):
-        yield (f"Indeks P0 tidak sinkron ({len(p0)} aturan, {len(gates)} ringkasan). "
-               f"Kurang {Counter(p0)-Counter(gates)}, berlebih {Counter(gates)-Counter(p0)}")
+        yield (f"P0 index mismatch ({len(p0)} rules, {len(gates)} summaries). "
+               f"Missing {Counter(p0)-Counter(gates)}, extra {Counter(gates)-Counter(p0)}")
     readme = root.parent.parent / "README.md"
     if root.parent.name == "skills" and readme.is_file() and not readme.is_symlink():
         docs[readme] = readme.read_text(encoding="utf-8")
@@ -50,13 +50,15 @@ def check(root):
             if parts.scheme in {"https", "http", "mailto"}:
                 continue
             dest = (file.parent / unquote(parts.path)).resolve() if parts.path else file
-            if not dest.is_file() or not (dest.is_relative_to(root) or dest == readme):
-                yield f"{file.name}: tautan lokal rusak {url}"
+            # The repository README indexes all skills. Internal links stay local.
+            scope = root.parent if file == readme else root
+            if not dest.is_file() or not (dest.is_relative_to(scope) or dest == readme):
+                yield f"{file.name}: broken local link {url}"
             elif parts.fragment:
                 headings = re.findall(r"^#{1,6} +(.+)$", dest.read_text(encoding="utf-8"), re.M)
                 slugs = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
                 if unquote(parts.fragment) not in slugs:
-                    yield f"{file.name}: anchor hilang {url}"
+                    yield f"{file.name}: missing anchor {url}"
 
 
 def main():
@@ -69,7 +71,7 @@ def main():
     if errors:
         print(*errors, sep="\n", file=sys.stderr)
         return 1
-    print("OK · 155 ID unik berurutan · 32 P0 sinkron · tautan lokal valid")
+    print("OK · 155 unique IDs in order · 32 matching P0 entries · valid local links")
     return 0
 
 

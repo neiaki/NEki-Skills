@@ -1,53 +1,53 @@
-# Banlist visual dan copy
+# Visual and copy banlist
 
-Tujuannya mendeteksi keputusan yang mengabaikan tugas. “Generasi” di sini adalah sebutan pola, bukan alat untuk menentukan siapa pembuat UI. Gunakan FE-002–010. Tunjukkan letak, akibat dan pembanding sebelum memberi Fail.
+Look for design choices that ignore the task. “Generation” describes a pattern and says nothing about who created the UI. Apply FE-002–010. Show the location, impact and a comparison before assigning Fail.
 
-## Art Direction Brief (1 halaman ringkas)
+## Art Direction Brief (one concise page)
 
-Wajib sebelum menulis kode layar atau proyek UI baru. Tulis dalam rencana kerja, maksimal satu halaman. Tidak perlu menambah berkas proyek. Pada AUDIT gunakan brief yang ada sebagai konteks. Jangan menganggap brief yang tidak disertakan sebagai cacat produk.
+Write the brief in the work plan before coding a new screen or UI project. Keep it to one page at most. No new project file is necessary. In AUDIT, use an existing brief for context. A missing brief alone does not count as a product defect.
 
-| Keputusan | Isi yang harus bisa dicek | Contoh untuk katalog kain |
+| Decision | What to verify | Fabric catalog example |
 |---|---|---|
-| Visual thesis | Tugas, objek utama, satu ciri khas dan hal yang sengaja ditiadakan | Cocokkan motif lewat foto berulang pada skala sama. Hilangkan hero yang memotong pola. |
-| Palet + alasan | Pasangan permukaan/teks, aksen dan status. Sebut token atau warna, lalu ukur kontras hasil. | Putih netral dan tinta untuk menjaga warna kain. Aksen nila menandai pilihan bersama tanda centang. |
-| Pasangan font | Display, isi dan fallback. Boleh satu keluarga dengan peran berbeda. | Judul serif katalog, isi sans sistem, angka harga tabular. Coba nama motif tiga baris. |
-| Elevasi dan radius | Tetapkan aturan tepi, pemisah, bayangan dan pengecualian. | Foto bersudut siku untuk membandingkan sambungan, radius 6 unit untuk kontrol, bayangan hanya panel melayang. |
-| Karakter motion | Tujuan, tempo, pembatalan dan versi gerak minimum. | Pergantian motif memudar 140 ms. Pilihan terakhir menang, mode reduce langsung berubah. |
-| Referensi kepadatan | Sebut layar acuan, dua susunan yang dipertimbangkan dan apa yang harus terlihat bersama. | Seperti buku sampel, pilih dua kain berdampingan dengan harga per meter dibanding satu foto penuh. Pada 390px pertahankan dua cuplikan saat membandingkan. |
+| Visual thesis | Task, main object, one distinctive feature and a deliberate omission | Match patterns using photos of repeats at the same scale. Omit the hero that crops the pattern. |
+| Palette and rationale | Surface/text pairs, accents and states. Name tokens or colors, then measure the resulting contrast. | Neutral white and ink preserve fabric colors. An indigo accent and checkmark indicate selection. |
+| Font pairing | Display, body and fallback fonts. One family can serve multiple roles. | Serif catalog headings, system sans for body text and tabular figures for prices. Try a three-line pattern name. |
+| Elevation and radius | Define rules for edges, dividers, shadows and exceptions. | Square photo corners help compare seams. Give controls a 6-unit radius and reserve shadows for floating panels. |
+| Motion style | Purpose, timing, cancellation and reduced motion behavior. | Fade between patterns over 140 ms. The latest choice wins. Switch instantly with reduced motion. |
+| Density reference | Name a reference screen, two layouts considered and what must remain visible together. | Follow a swatch book. Choose two fabrics side by side with prices per meter over one full-size photo. Keep both swatches visible at 390px during comparison. |
 
-Jangan salin contoh menjadi gaya bawaan. Sebut asumsi jika aset atau panduan merek belum ada. Setelah implementasi, bandingkan hasil dengan tesis pada ukuran sempit dan lebar. Jika satu detail khas menghalangi tugas, ubah detail itu dan catat buktinya.
+Avoid turning the example into a default style. State assumptions when assets or brand guidelines are missing. After implementation, compare the result with the thesis at narrow and wide sizes. If a distinctive detail interferes with the task, change it and record the evidence.
 
-## Larangan keras
+## Hard limits
 
-- Jangan menyajikan angka, logo, testimoni, badge verifikasi, hasil terminal, aktivitas pengguna atau status koneksi buatan sebagai fakta. Labeli simulasi di dekat contoh. Ganti dengan bukti terverifikasi sebelum rilis.
-- Jangan membuat tombol semu, progres yang tidak terkait pekerjaan, grafik acak dalam laporan nyata, atau sukses palsu. Sediakan aksi lokal berlabel jika memang prototipe.
-- Jangan mengorbankan label, kontras, akses keyboard atau keterbacaan demi efek. Brief visual tidak membatalkan perlindungan ini.
+- Never present invented numbers, logos, testimonials, verification badges, terminal output, user activity or connection states as facts. Label simulations beside the example. Replace them with verified evidence before release.
+- Avoid fake buttons, progress unrelated to actual work, random charts in real reports and false success states. In prototypes, provide clearly labeled local actions.
+- Preserve labels, contrast, keyboard access and readability when adding effects. A visual brief cannot override these safeguards.
 
-## 1st-Gen AI Slop · dekorasi bawaan
+## 1st-Gen AI Slop · default decoration
 
-Periksa glow ungu/indigo/cyan, mesh, blob, neon hitam, glass berlapis, ikon bintang di setiap judul, gradient text, tombol pill berulang, semua blok muncul satu demi satu. Nonaktifkan satu efek dan bandingkan dua screenshot pada ukuran sama. Jika penanda tugas makin jelas tanpa kehilangan informasi atau identitas yang diminta, hilangkan efek. Identitas festival neon yang lolos kontras boleh tetap neon.
+Look for purple, indigo or cyan glows, meshes, blobs, neon on black, layered glass, stars in every heading, gradient text, repeated pill buttons and blocks that all appear in sequence. Disable one effect and compare two screenshots at the same size. Remove the effect if the task cues become clearer while preserving information and the requested identity. A neon festival design that meets contrast requirements can stay neon.
 
-## 2nd-Gen AI Slop · menyalin pola Vercel atau Linear
+## 2nd-Gen AI Slop · copying Vercel or Linear
 
-Periksa bento setara tanpa prioritas, hero terminal palsu, mockup jendela dalam jendela, hairline grid, label mono acak, tiga KPI di atas setiap tabel, status Live tanpa sumber dan landing monokrom yang hanya berganti logo. Uji dengan menyembunyikan merek. Tunjuk objek, tindakan dan akibat yang khas. Jangan memaksa identitas unik pada dialog sistem, login atau tombol standar. Terminal berisi contoh perintah yang benar dan bisa dicoba sah untuk dokumentasi CLI.
+Look for equally weighted bento tiles with no hierarchy, fake terminal heroes, window-within-window mockups, hairline grids, arbitrary monospace labels, three KPIs above every table, unsourced Live indicators and monochrome landing pages that differ only by logo. Hide the branding and identify the distinctive object, action and consequence. Keep system dialogs, login screens and standard buttons familiar. A terminal showing accurate commands that readers can try is appropriate for CLI documentation.
 
 ## Before vs After
 
-Contoh berikut fiktif. Sesuaikan dengan fitur yang benar-benar tersedia.
+These examples are fictional. Adapt them to the features actually available.
 
-| Situasi | Before | After | Uji |
+| Situation | Before | After | Test |
 |---|---|---|---|
-| Marketing | “Unleash the next-gen experience” dan tiga angka karangan | “Ubah catatan kuliah menjadi kartu latihan” dengan satu pasangan catatan dan hasil | Tanpa logo, pembaca dapat menyebut input dan keluaran |
-| Dashboard kasir | Hero “Solusi terpadu masa depan” dan tiga KPI | Fokus awal pada SKU, baris terakhir dan total di dekat Bayar | Pindai dua barang dan cek perubahan total tanpa mencari kontrol |
-| Katalog | Semua item bertanda “Terbaik” | Harga per satuan, stok bersumber dan pembanding ukuran | Bandingkan dua kemasan tanpa kalkulator |
-| Auth | “Elevate your journey” dan formulir transparan di atas video | “Masuk ke akun kampus”, label tetap, bantuan saat OTP kedaluwarsa | Paste OTP dan perbaiki kode tanpa mengulang identitas |
-| Desktop | Editor C++ dibuka dengan hero dan tombol “Get started” | Buka berkas, daftar terbaru jika ada dan pintasan OS | Buka dokumen lewat keyboard, ubah, lalu batalkan penutupan |
-| Motion | Animasi sukses saat request dimulai | Status menunggu hingga server mengonfirmasi, lalu hasil dekat pemicu | Putus respons dan cek tidak ada centang palsu |
+| Marketing | “Unleash the next-gen experience” and three invented numbers | “Turn lecture notes into flashcards” with a sample note and the resulting card | Hide the logo and ask readers to name the input and output |
+| Checkout dashboard | “The all-in-one solution of tomorrow” hero and three KPIs | Initial focus on SKU, with the latest row and total near Pay | Scan two items and check the updated total without hunting for controls |
+| Catalog | Every item labeled “Best” | Unit prices, sourced stock levels and a size comparison | Compare two packs without a calculator |
+| Auth | “Elevate your journey” and a transparent form over video | “Sign in to your campus account”, persistent labels and help when the OTP expires | Paste and correct the OTP without reentering identity details |
+| Desktop | A C++ editor opens with a hero and “Get started” button | Open File, recent files if available and OS shortcuts | Open a document by keyboard, edit it and cancel closing |
+| Motion | Success animation when a request starts | Pending state until server confirmation, then the result near the trigger | Interrupt the response and check for a false checkmark |
 
-Tandai frasa seperti “seamless”, “empower”, “revolutionize”, “crafted with love” dan “revolusioner” jika hanya mengganti manfaat konkret. Pertahankan nama dagang atau kutipan yang diberikan. Saat menulis ulang, sebut objek + tindakan + hasil yang dapat diperiksa.
+Flag phrases like “seamless”, “empower”, “revolutionize”, “crafted with love” and “revolutionary” when they replace concrete benefits. Preserve supplied trade names and quotations. When rewriting, name the object, action and verifiable result.
 
-## Uji pembeda
+## Comparison tests
 
-Untuk layar baru, sketsakan dua urutan. Contoh kasir pemindai memakai SKU → daftar → total, toko berbasis visual memakai foto → varian → keranjang. Pilih menurut perilaku pengguna. Bandingkan versi penuh dengan versi tanpa dekorasi dan gerak. Pada skala 25% periksa pusat perhatian, pada ukuran penuh periksa bacaan dan jalankan aksi. Laporkan satu keputusan yang dipertahankan dan satu yang dibuang beserta buktinya.
+For new screens, sketch two sequences. A scanner-based checkout might use SKU → list → total, while a visual store might use photo → variant → cart. Choose based on user behavior. Compare the full design with a version stripped of decoration and motion. Check the focal point at 25% scale, then read the content and perform the action at full size. Report one choice you kept and one you dropped, with evidence for each.
 
-Bacaan untuk arah desain · [Anthropic](https://claude.com/resources/articles/improving-frontend-design-through-skills) · [OpenAI](https://developers.openai.com/api/docs/guides/frontend-prompt).
+Further reading on design direction · [Anthropic](https://claude.com/resources/articles/improving-frontend-design-through-skills) · [OpenAI](https://developers.openai.com/api/docs/guides/frontend-prompt).

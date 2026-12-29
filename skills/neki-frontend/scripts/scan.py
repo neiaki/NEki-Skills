@@ -49,7 +49,7 @@ def main():
     parser.add_argument("path", type=Path)
     path = parser.parse_args().path
     if any(p.is_symlink() for p in (path, *path.parents)):
-        parser.error("Symlink tidak dipindai.")
+        parser.error("Symbolic links are not scanned.")
     scanned = count = 0
     incomplete = False
     try:
@@ -61,7 +61,7 @@ def main():
                     raise ValueError
                 text = raw.decode("utf-8")
             except (ValueError, OSError):
-                print(f"Tidak terbaca, biner atau >2 MB: {file}", file=sys.stderr)
+                print(f"Unreadable, binary, or over 2 MB: {file}", file=sys.stderr)
                 incomplete = True
                 continue
             scanned += 1
@@ -69,11 +69,11 @@ def main():
             for offset, rule in sorted(candidates(text)):
                 row = bisect.bisect_left(lines, offset)
                 column = offset - (lines[row - 1] if row else -1)
-                print(f"{file}:{row + 1}: {rule} (kolom {column})")
+                print(f"{file}:{row + 1}: {rule} (column {column})")
                 count += 1
     except OSError as error:
         parser.error(str(error))
-    print(f"{scanned} file, {count} kandidat", file=sys.stderr)
+    print(f"Files scanned: {scanned} · Candidates: {count}", file=sys.stderr)
     return 2 if incomplete or not scanned else int(bool(count))
 
 

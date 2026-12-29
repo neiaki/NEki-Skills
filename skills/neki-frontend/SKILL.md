@@ -1,93 +1,93 @@
 ---
 name: neki-frontend
-description: Rancang, bangun, audit atau perbaiki UI web, desktop dan hybrid lintas bahasa dan framework. Gunakan untuk pilihan teknologi UI, anti-AI-slop, UX, komponen, aksesibilitas, ikon, motion, state dan QA. Tidak untuk backend atau CLI murni.
+description: Design, build, audit, or fix web, native desktop, and hybrid interfaces in any language or framework. Use for UI technology choices, distinctive visual direction, UX, components, accessibility, icons, motion, state, and QA. Skip backend-only and CLI-only tasks.
 ---
 
 # NEki Frontend
 
-## 1 · Tetapkan mode kerja, scope dan renderer
+## 1 · Choose a work mode, scope, and renderer
 
-Sebut kombinasi dan tugas utama dalam satu kalimat. Contoh “FIX · scope S · W · Form — pulihkan fokus setelah dialog ditutup.” Jika hanya diminta penjelasan, jawab tanpa mengubah proyek.
+State the combination and task in one sentence. For example, “FIX · scope S · W · Form — restore focus after the dialog closes.” Answer explanation-only requests without changing the project. Follow the requested language for UI copy and reports, then the relevant project conventions.
 
-| Mode kerja | Batas tindakan |
+| Work mode | What to do |
 |---|---|
-| BUILD | Bangun alur baru dari kebutuhan sampai hasil, termasuk jalur gagal dan pemulihan. |
-| AUDIT | Hanya baca. Tinjau kode, artefak dan sesi uji yang aman. Jangan edit, instal, format, refresh snapshot, menjalankan build yang menulis, atau mengubah data. Laporkan temuan dan cara verifikasi. Bila butuh tindakan yang dilarang, catat BLOCKED. |
-| FIX | Reproduksi dan rekam bukti awal. Ubah penyebab terkecil, ulangi kasus gagal dan cek regresi terdekat. |
+| BUILD | Implement a new flow from the initial need through completion, including failure and recovery. |
+| AUDIT | Read only. Inspect code, existing artifacts, and safe test sessions. Do not edit, install, format, refresh snapshots, run builds that write files, or change data. Report findings and verification steps. Mark checks that require prohibited actions as BLOCKED. |
+| FIX | Reproduce the issue and capture baseline evidence. Make the smallest change that addresses the cause, repeat the failing case, and check the closest related behavior. |
 
-| Scope | Pemicu dan cakupan |
+| Scope | When to use it and what to check |
 |---|---|
-| S | Edit mikro atau audit lokal. Hanya P0 yang tersentuh, termasuk dampak langsung dan bukti verifikasi. Contoh perubahan warna fokus memicu FE-081 dan FE-083. |
-| M | Komponen atau layar baru, perubahan lintas state atau perilaku bersama. Nilai P0 sesuai platform dan bagian P1/P2 terkait. |
-| L | Audit penuh atau calon rilis. Petakan seluruh 155 ID dan matriks penuh sesuai kontrak dukungan. |
+| S | A small edit or focused audit. Check only affected P0 rules, including direct consequences and verification evidence. Changing the focus color involves FE-081 and FE-083. |
+| M | A component, new screen, or change across states or shared behaviors. Assess applicable P0 rules and relevant P1/P2 sections. |
+| L | Full audit or release candidate. Account for all 155 IDs and run the full matrix for supported environments. |
 
-Ikuti lingkup eksplisit. Jika dampaknya meluas, jelaskan perubahan tier tanpa memperluas izin edit. Audit satu komponen bisa AUDIT M. Rilis tidak otomatis memberi izin deploy.
+Honor the requested scope. Explain any necessary scope change without expanding permission to edit. A component review can be AUDIT M. A release check does not authorize deployment.
 
-- **W** · Browser, termasuk template server, halaman statis dan UI klien. Gunakan [adapter web](references/adapter-web.md) untuk stack, tema dan perilaku browser.
-- **D** · Toolkit desktop. Baca [adapter desktop](references/adapter-desktop.md) untuk host, jendela dan FE-141–155. Gunakan API OS atau toolkit, tanpa memaksakan aturan DOM.
-- **H** · Hybrid. Gunakan kedua adapter, W untuk isi, D untuk host dan H untuk jembatan. Uji paket nyata. Catat bukti per lapisan.
+- **W** · Browser UI, including server templates, static pages, and client applications. Use the [web adapter](references/adapter-web.md) for stack, theme, and browser behavior.
+- **D** · Desktop toolkit. Read the [desktop adapter](references/adapter-desktop.md) for host behavior, windows, and FE-141–155. Use OS and toolkit APIs for native controls.
+- **H** · Hybrid. Read both adapters. Apply W to content, D to the host, and H to the bridge. Test the packaged application and report evidence for each layer.
 
-Klasifikasikan tiap tugas terpisah dari scope. **Marketing** menonjolkan tawaran dan bukti, **App** mempercepat kerja dan perbandingan, **Commerce** menjaga satuan dan total, **Form** menjaga input dan koreksi. Gabungkan bila perlu, misalnya kasir memakai App + Commerce + Form.
+Classify the task separately from scope. **Marketing** highlights the offer and supporting evidence. **App** supports efficient work and comparison. **Commerce** keeps units and totals clear. **Form** protects input and supports correction. Combine them as needed. A checkout terminal can use App + Commerce + Form.
 
-## 2 · Indeks P0
+## 2 · P0 index
 
-Baca definisi lengkap setiap ID terpilih di [aturan FE-001–140](references/rules-fe.md) atau [FE-141–155](references/adapter-desktop.md). Cari per ID atau bagian untuk menghemat konteks. Untuk W murni, FE-141–155 dapat dikelompokkan N/A pada audit penuh. Definisi dan pengecualian di referensi menjadi acuan.
+Look up each selected ID in [FE-001–140](references/rules-fe.md) or [FE-141–155](references/adapter-desktop.md). Read only the sections or IDs needed. A full browser-only audit can group FE-141–155 under N/A. The reference files define the criteria and exceptions.
 
-- FE-001 · Bukti proyek dan versi.
-- FE-002 · Renderer, tugas dan hasil yang diharapkan.
-- FE-003 · Dekorasi yang menghalangi tugas.
-- FE-004 · Kloning templat dan bukti klaim.
-- FE-005 · Aksi nyata dan batas simulasi.
-- FE-011 · Pemisahan permukaan aktif.
-- FE-012 · Fungsi warna aksen.
-- FE-031 · Sumber token bersama.
-- FE-032 · Urutan lapisan dan penerima input.
-- FE-041 · Sumber luapan dan isi terpotong.
-- FE-042 · Kepadatan sesuai tugas.
-- FE-051 · Keadaan data dan jalur pulih.
-- FE-052 · W · State yang boleh dibagikan dan kerahasiaan URL.
-- FE-061 · Label dan kaitan pesan error.
-- FE-062 · Pemulihan isian yang aman.
-- FE-071 · Preferensi pengurangan gerak.
-- FE-081 · Kontras terukur.
-- FE-082 · Isyarat selain warna.
-- FE-083 · Fokus terlihat tanpa tertutup.
-- FE-084 · Keyboard, modal dan pemulihan fokus.
-- FE-085 · Peran dan struktur semantik.
-- FE-091 · W · Konsistensi hidrasi bila digunakan.
-- FE-092 · Rahasia dan data tak tepercaya.
-- FE-099 · Pemeriksaan proyek dan log.
-- FE-100 · Bukti QA sesuai scope dan mode.
-- FE-115 · Transaksi berisiko dengan hasil belum pasti.
-- FE-125 · Batas kilatan.
-- FE-128 · Isolasi akun dan otorisasi.
-- FE-141 · D · Aksesibilitas OS.
-- FE-142 · D · Respons saat I/O dan penutupan.
-- FE-143 · D · Perlindungan dokumen.
-- FE-153 · H · Izin per jendela dan validasi host.
+- FE-001 · Project evidence and versions.
+- FE-002 · Renderer, task, and expected outcome.
+- FE-003 · Decoration that interferes with the task.
+- FE-004 · Template cloning and unsupported claims.
+- FE-005 · Working actions and clearly identified simulations.
+- FE-011 · Distinguishable active surfaces.
+- FE-012 · Purpose of accent colors.
+- FE-031 · Shared design token source.
+- FE-032 · Layer order and input targets.
+- FE-041 · Causes of overflow and clipping.
+- FE-042 · Information density suited to the task.
+- FE-051 · Data states and recovery.
+- FE-052 · W · Shareable state and URL privacy.
+- FE-061 · Labels and associated error messages.
+- FE-062 · Safe recovery of entered values.
+- FE-071 · Reduced motion preferences.
+- FE-081 · Measured contrast.
+- FE-082 · Cues beyond color.
+- FE-083 · Visible, unobscured focus.
+- FE-084 · Keyboard access, modal behavior, and focus restoration.
+- FE-085 · Roles and semantic structure.
+- FE-091 · W · Consistent hydration where applicable.
+- FE-092 · Secrets and untrusted data.
+- FE-099 · Project checks and runtime logs.
+- FE-100 · QA evidence for the selected scope and mode.
+- FE-115 · High-impact transactions with uncertain outcomes.
+- FE-125 · Flash limits.
+- FE-128 · Account isolation and authorization.
+- FE-141 · D · OS accessibility.
+- FE-142 · D · Responsiveness during I/O and shutdown.
+- FE-143 · D · Document protection.
+- FE-153 · H · Per-window permissions and host validation.
 
-## 3 · Jalankan sesuai mode
+## 3 · Follow the selected workflow
 
 ### Discover
 
-Baca instruksi, status Git, manifest, lockfile, skrip, target dan satu contoh UI sejenis. Telusuri rute → template atau widget → gaya → aksi → respons. Identifikasi renderer dari kode aktif. Jika hanya ada gambar atau brief, nyatakan batas bukti.
+Check instructions, Git status, manifests, lockfiles, scripts, targets, and one comparable screen. Trace a route through its template or widget, styles, action, and response. Identify the renderer from code in use. If only a screenshot or brief is available, explain the limits of that evidence.
 
-Pertahankan pilihan pengguna dan arsitektur proyek. Untuk proyek baru, pisahkan keputusan server, runtime, renderer, CSS dan komponen. Bandingkan dua opsi yang layak menurut hosting, konten, interaksi dan kebutuhan tim bila pilihan terbuka. Halaman portabel bisa cukup dengan HTML/CSS. Pertimbangkan Astro untuk koleksi konten, template server untuk form dan sesi, framework aplikasi untuk state lintas rute, serta toolkit OS untuk integrasi desktop. Jangan memasang stack karena tren.
+Respect the user's choices and the existing architecture. On a new project, consider the server, runtime, renderer, CSS, and components separately. When the choice is open, compare two viable options against hosting, content, interaction, and team needs. A portable page may need only HTML and CSS. Consider Astro for content collections, server templates for forms and sessions, an application framework for state across routes, or OS toolkits for desktop integration. Avoid choosing a stack based on popularity.
 
 ### Tokenize
 
-Untuk perubahan visual, copy atau audit desain, wajib baca [banlist](references/anti-slop-banlist.md). **Sebelum menulis kode layar atau proyek baru**, susun Art Direction Brief di sana. Bandingkan dua urutan konten lalu pilih berdasarkan tugas. Ikuti token, kontrol native dan aksesibilitas proyek. Telusuri satu komponen dari sumber tema ke pemakaian.
+Read the [anti-slop guide](references/anti-slop-banlist.md) for visual changes, copy, or design audits. **Before coding a new screen or project**, prepare the Art Direction Brief described there. Compare two content orders and choose according to the task. Respect project tokens, native controls, and accessibility conventions. Trace one component from theme definition to rendered output.
 
-### Build atau inspeksi
+### Build or inspect
 
-Dalam BUILD/FIX, tentukan pemilik state, kondisi tersimpan, batal, lambat dan gagal. Dalam AUDIT, inspeksi saja. Untuk source web yang relevan, gunakan [pemindai opsional](scripts/scan.py) sesuai [petunjuk QA](references/qa-audit-template.md). Konfirmasi kandidat secara manual sebelum memberi status.
+In BUILD or FIX, identify who owns each state and what happens on save, cancellation, delay, and failure. In AUDIT, inspect only. For relevant web source, use the [optional scanner](scripts/scan.py) as described in the [QA guide](references/qa-audit-template.md). Verify each candidate manually before assigning a status.
 
-### Verify dan perbaikan
+### Verify and correct
 
-Buka [template audit](references/qa-audit-template.md) untuk setiap review atau verifikasi. Pada BUILD/FIX perbaiki P0 lalu P1 dalam lingkup. Uji ulang kasus gagal dan alur terkait. Bila kegagalan sama muncul dua kali tanpa bukti baru, isolasi penyebab dan ubah pendekatan. Bila terhalang, lanjutkan pemeriksaan lain dan catat sisanya. Jangan mengubah baseline demi meluluskan hasil.
+Read the [audit template](references/qa-audit-template.md) for each review or verification. In BUILD or FIX, address in-scope P0 issues before P1 issues. Retest failures and related flows. If a failure repeats twice without new evidence, isolate the cause and change approach. If blocked, continue independent checks and record the gaps. Never change a baseline just to make a check pass.
 
-Laporkan dampak, lokasi, bukti, perintah beserta hasil, dan batas cakupan. Jangan klaim kelulusan di luar scope atau saat masih ada P0/P1 relevan yang gagal atau belum diuji.
+Report impact, location, evidence, exact commands and results, and scope limits. Withhold a pass when relevant P0/P1 checks fail or remain untested. Limit conclusions to the scope examined.
 
-## Perawatan skill
+## Skill maintenance
 
-Setelah mengubah skill ini, jalankan `python3 -B scripts/check.py` dari folder skill untuk memeriksa ID, indeks P0 dan tautan. Gunakan [skenario evaluasi](evals/scenarios.md) untuk menilai perilaku agen ketika instruksi berubah.
+After changing this skill, run `python3 -B scripts/check.py` from the skill directory to verify IDs, the P0 index, and links. Use the [evaluation scenarios](evals/scenarios.md) to assess agent behavior when instructions change.

@@ -1,62 +1,62 @@
-# QA · Catatan audit NEki
+# QA · NEki audit notes
 
-Catat lingkup perubahan atau review, revisi, alur, mode, renderer, OS, toolkit/browser, tema yang didukung, perintah awal dan batas lingkungan. Gunakan data uji tanpa PII. Untuk mutasi berisiko gunakan fixture atau sandbox transaksi.
+Record the change or review scope, revision, flow, mode, renderer, OS, toolkit/browser, supported themes, startup commands and environment constraints. Use test data without personally identifiable information. Use fixtures or a transaction sandbox for risky mutations.
 
-## Cakupan dan batas izin
+## Scope and permissions
 
-- **S** · Uji P0 yang tersentuh pada kondisi pemicu dan satu kondisi pembanding, misalnya fokus sebelum dan sesudah dialog ditutup. Pilih tes terdekat.
-- **M** · Nilai P0 yang berlaku dan bagian terkait. Uji layar atau komponen pada ukuran minimum dan normal, tema yang didukung, keyboard, alur berhasil dan gagal. Cek dampak pada satu pemakai lain bila primitive dibagikan. Web responsif memakai 390, 768 dan 1440 CSS px.
-- **L** · Gunakan matriks penuh di bawah dan pertanggungjawabkan semua 155 ID. Kelompokkan pengecualian yang memiliki alasan sama.
-- **AUDIT selalu hanya baca**, termasuk L. Gunakan bukti yang sudah ada, inspeksi statis dan simulasi aman tanpa mutasi. Jangan memulai build, update snapshot atau tes yang menulis ke proyek. Jika bukti yang diperlukan belum tersedia, catat BLOCKED. Perintah dan tindakan korektif di bawah hanya boleh dijalankan bila sesuai mode dan izin.
+- **S** · Test affected P0 checks under the triggering condition and one comparison condition, such as focus before and after closing a dialog. Choose the closest relevant test.
+- **M** · Assess applicable P0 checks and related sections. Test the screen or component at minimum and normal sizes, across supported themes, with keyboard input and through success and failure paths. For shared primitives, check one other consumer. Use 390, 768 and 1440 CSS px for responsive web layouts.
+- **L** · Use the full matrix below and account for all 155 IDs. Group exclusions that share a reason.
+- **AUDIT is always read-only**, including L. Use existing evidence, static inspection and safe simulations that leave state unchanged. Never start builds, update snapshots or run tests that write to the project. If required evidence is missing, record BLOCKED. Run the commands and corrective actions below only when the mode and permissions allow them.
 
-## Pemindaian opsional
+## Optional scan
 
-Jalankan dari folder skill dengan Python 3.9+ dan pustaka standar. Berikan satu file atau direktori source web yang relevan. Contoh `python3 -B scripts/scan.py /path/to/project/src`. Pemindai tidak menjalankan kode proyek. Ia mengabaikan symlink, direktori tersembunyi, sejumlah folder dependensi dan output build serta file minified bernama .min. Sumber biner, file di atas 2 MB atau gagal dibaca dilaporkan sebagai cakupan tidak lengkap.
+Run the scanner from the skill folder with Python 3.9+ and the standard library. Supply one relevant web source file or directory, for example `python3 -B scripts/scan.py /path/to/project/src`. The scanner never executes project code. It skips symlinks, hidden directories, selected dependency and build output folders, and minified files named with .min. It reports incomplete coverage for binary sources, files over 2 MB and read failures.
 
-Hasil berbentuk `jalur:baris: FE-ID kandidat (kolom n)`. Kode keluar 0 berarti tidak ada kandidat di file yang dipindai, 1 ada kandidat, 2 pemeriksaan tak lengkap atau masukan tidak cocok. Status 2 dapat menyertai temuan. Jangan kirim isi sensitif atau nama file privat ke laporan publik.
+Output follows `path:line: FE-ID candidate (column n)`. Exit code 0 means no candidates in scanned files, 1 means candidates found and 2 means incomplete coverage or unsuitable input. Exit code 2 can accompany findings. Keep sensitive content and private filenames out of public reports.
 
-Periksa warna hex di luar token, klik div/span, tautan # kosong, handler kosong, outline yang disembunyikan, target tab baru tanpa rel, luapan horizontal tersembunyi dan copy klise. Pola teks dapat melewatkan komponen dinamis atau menandai token sah, kutipan merek dan outline yang sudah diganti. Periksa konteks dan bukti runtime. Jangan mengubah kandidat langsung menjadi Fail atau hasil kosong menjadi Pass.
+Check for hex colors outside tokens, clickable div/span elements, empty # links, empty handlers, hidden outlines, new-tab targets without rel, hidden horizontal overflow and clichéd copy. Text patterns may miss dynamic components or flag valid tokens, brand quotations and outlines with replacement styles. Check context and runtime evidence. A candidate alone cannot justify Fail. An empty result alone cannot justify Pass.
 
-## Matriks uji penuh
+## Full test matrix
 
-- **Web** · Uji 390, 768 dan 1440 CSS px pada light dan dark yang didukung. Jika dua tema didukung ada enam kombinasi. Di tiap kombinasi, buka layar, jalankan tugas utama, satu kondisi gagal dan pulihkan. Uji Tab maju/mundur, fokus, aktivasi dan Escape sesuai widget. Simpan screenshot atau bukti inspeksi per kombinasi. Tambahkan 320 CSS px untuk reflow dan uji pembesaran teks 200% terpisah. Catat tinggi viewport, browser dan emulasi.
-- **Desktop** · Pakai aplikasi nyata di OS sasaran. Uji minimum yang didukung, ukuran normal dan maksimum/restore untuk tiap tema. Uji skala 100/150/200% atau padanan yang tersedia. Catat unit logis, toolkit dan versi. Uji keyboard, aksesibilitas OS, perubahan jendela, dialog, I/O lambat dan keluar. Jangan menilai native dari viewport web.
-- **Hybrid** · Periksa host dan WebView terpaket. Uji ukuran web yang didukung jendela. Bila ukuran lebih kecil dari batas produk, catat N/A untuk ukuran itu dan uji batas minimum. Jika UI juga dikirim sebagai situs, jalankan matriks web penuh di browser terpisah.
-- **Semua** · Bandingkan gerak normal dan reduced motion, cek nama/peran/nilai dengan alat aksesibilitas dan coba pembaca layar yang tersedia. Simulasikan timeout, kosong atau data ekstrem sesuai fitur. Uji interupsi, fokus setelah tutup dan satu jalur regresi berdekatan.
-- **Build dan runtime** · Ikuti skrip proyek dan package manager terkunci. Rekam perintah, kode keluar, ringkasan, console, request gagal tak terduga atau log aplikasi. Pisahkan kegagalan sengaja dari regresi. Untuk M dan L dalam BUILD/FIX, jalankan tes terkait, pemeriksaan tipe, lint dan build rilis yang tersedia. Contoh, HTML statis tanpa build memakai pemeriksaan markup/JS yang tersedia dan uji browser. Tidak perlu menambahkan npm. Untuk desktop periksa paket rilis bila termasuk target.
+- **Web** · Test 390, 768 and 1440 CSS px in supported light and dark themes. Two themes give six combinations. In each, open the screen, perform the main task, trigger one failure and recover. Test forward and backward Tab navigation, focus, activation and Escape as appropriate for the widget. Save screenshots or inspection evidence per combination. Add 320 CSS px for reflow and test 200% text enlargement separately. Record viewport height, browser and emulation settings.
+- **Desktop** · Use the actual app on the target OS. For each theme, test the minimum supported size, normal size, maximize and restore. Try 100/150/200% scaling or available equivalents. Record logical units, toolkit and version. Test keyboard input, OS accessibility, window changes, dialogs, slow I/O and quitting. Avoid judging native UI from a web viewport.
+- **Hybrid** · Inspect the host and packaged WebView. Test web sizes the window supports. If a size falls below the product minimum, mark that size N/A and test the minimum. If the UI also ships as a website, run the full web matrix in a separate browser.
+- **All platforms** · Compare normal and reduced motion, verify names, roles and values with accessibility tools and try an available screen reader. Simulate timeouts, empty states or extreme data as relevant. Test interruption, focus after closure and one adjacent regression path.
+- **Build and runtime** · Follow project scripts and the pinned package manager. Record commands, exit codes, summaries, console output, unexpected request failures or app logs. Separate deliberate failures from regressions. For M and L in BUILD/FIX, run available relevant tests, type checks, lint and release builds. For example, static HTML without a build step needs the available markup/JS checks and browser testing. No need to add npm. For desktop, check the release package when in scope.
 
-## Tabel kerja
+## Working table
 
-Isi baris sesuai temuan. Gandakan ID untuk kondisi yang berbeda. Pada audit penuh sertakan semua ID. Untuk audit terbatas sebut scope dan ID terpilih. ID di luar scope tidak dihitung sebagai N/A. Dalam ringkasan, kelompokkan ID dengan status dan bukti sama. Pisahkan setiap kegagalan. Hapus baris contoh saat melaporkan.
+Fill rows from findings. Repeat an ID for distinct conditions. Include every ID in a full audit. For a limited audit, state the scope and selected IDs. Exclude out-of-scope IDs from N/A counts. In the summary, group IDs with the same status and evidence. Report each failure separately. Remove example rows before reporting.
 
-| ID | Status Pass/Fail/N/A | Catatan Bukti |
+| ID | Status Pass/Fail/N/A | Evidence notes |
 |---|---|---|
-| FE-084 | Pass | Contoh simulasi · Chromium 390×844 light · Esc menutup modal lalu fokus kembali ke Bayar · rekaman kasus A |
-| FE-083 | Fail | Contoh simulasi · 768×1024 dark · Tab dari alamat menempatkan fokus di bawah footer · koreksi inset lalu uji ulang |
-| FE-091 | N/A | Contoh simulasi · Swing murni, tidak ada hidrasi |
-| FE-141 | | BLOCKED · Contoh simulasi · runner tanpa sesi grafis sehingga pohon aksesibilitas OS belum diperiksa |
+| FE-084 | Pass | Simulated example · Chromium 390×844 light · Esc closes the modal and returns focus to Pay · case A recording |
+| FE-083 | Fail | Simulated example · 768×1024 dark · Tab from the address field moves focus under the footer · correct the inset and retest |
+| FE-091 | N/A | Simulated example · pure Swing, no hydration |
+| FE-141 | | BLOCKED · Simulated example · runner lacks a graphical session, so the OS accessibility tree remains unchecked |
 
-- **Pass** hanya setelah ada bukti yang sesuai. Screenshot tidak membuktikan keyboard, runtime atau performa lapangan.
-- **Fail** berarti pelanggaran teramati. Sertakan langkah reproduksi, dampak dan bukti. Setelah perbaikan simpan hasil awal dan hasil ulang.
-- **N/A** hanya jika fitur, platform atau kondisi memang di luar kontrak. Sebut alasannya. Tema tunggal yang disengaja tidak perlu ditambah.
-- **Status kosong + BLOCKED** berarti belum diuji. Sebut hambatan dan pemeriksaan tersisa. Ketiadaan akses, perangkat, sampel atau alat tidak sama dengan N/A. Bila sebagian bukti hilang, pecah baris per kondisi.
+- **Pass** requires relevant evidence. Screenshots cannot prove keyboard behavior, runtime behavior or field performance.
+- **Fail** means an observed violation. Include reproduction steps, impact and evidence. After a fix, keep both original and retest results.
+- **N/A** applies only when the feature, platform or condition falls outside the product contract. Give the reason. An intentionally single-theme product needs no extra theme.
+- **Blank status + BLOCKED** means untested. State the obstacle and remaining checks. Missing access, devices, samples or tools cannot justify N/A. If evidence is incomplete, split rows by condition.
 
-## Contoh chat ringkas
+## Short chat example
 
-Contoh simulasi berikut hanya cuplikan laporan. Kelompokkan Pass dengan bukti bersama dan N/A dengan alasan bersama. Tabel detail chat hanya untuk Fail dan BLOCKED. Status kosong pada tabel kerja ditulis BLOCKED di chat. Sebut kondisi secara terpisah bila hasil satu ID berbeda.
+The simulated example below shows only part of a report. Group Pass entries by shared evidence and N/A entries by shared reason. Reserve the detailed chat table for Fail and BLOCKED. Show blank working-table statuses as BLOCKED in chat. Report conditions separately if one ID has different outcomes.
 
-**AUDIT · scope M · W · Form login** · Chromium 390×844 light. Cuplikan temuan, belum lulus.
+**AUDIT · scope M · W · Login form** · Chromium 390×844 light. Partial findings, no pass yet.
 
-- **Pass** · FE-061, FE-062 — submit kosong menautkan dua error, fokus pindah ke ringkasan dan email tetap ada. Bukti rekaman A.
-- **N/A** · FE-091 — form dirender penuh di server tanpa hidrasi.
+- **Pass** · FE-061, FE-062 — an empty submission links two errors, moves focus to the summary and preserves the email value. See recording A.
+- **N/A** · FE-091 — the server renders the entire form without hydration.
 
-| ID | Status | Bukti, dampak dan langkah berikut |
+| ID | Status | Evidence, impact and next step |
 |---|---|---|
-| FE-083 | Fail | Tab dari sandi menuju Kirim. Footer menutup fokus. Periksa ruang gulir bawah dan ulangi Tab. |
-| FE-099 | BLOCKED | Log build tidak tersedia. AUDIT tidak membuat build baru. Perlu hasil CI revisi ini. |
+| FE-083 | Fail | Tab moves from Password to Submit. The footer obscures focus. Check bottom scroll clearance and repeat Tab navigation. |
+| FE-099 | BLOCKED | Build logs unavailable. AUDIT cannot start a new build. Obtain CI results for this revision. |
 
-Perintah dan hasil · `git status --short` bersih sebelum dan sesudah. Pemeriksaan build belum terverifikasi.
+Commands and results · `git status --short` showed a clean tree before and after. Build checks remain unverified.
 
-## Putusan
+## Verdict
 
-Laporkan P0 dan P1 yang gagal atau belum diuji lebih dulu. Jangan mengklaim lulus jika masih ada P0/P1 yang berlaku tanpa bukti lulus. Bedakan “selesai mengaudit” dari “UI lulus”. Sebut saran P2 terpisah. Dalam review saja, berikan rekomendasi tanpa mengubah kode. Dalam implementasi, perbaiki penyebab dan ulangi matriks terdampak serta satu alur di sebelahnya. Jangan menghitung skor rata-rata yang menyembunyikan kegagalan kritis.
+Lead with failed or untested P0 and P1 checks. A passing verdict requires evidence that every applicable P0/P1 check passed. Distinguish “audit complete” from “UI passed”. List P2 suggestions separately. For review only, recommend changes without editing code. During implementation, fix the cause and rerun the affected matrix and one adjacent flow. Avoid average scores that hide critical failures.

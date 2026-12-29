@@ -1,39 +1,39 @@
-# Evaluasi perilaku NEki Frontend
+# NEki Frontend evaluation scenarios
 
-Jalankan setiap prompt pada sesi baru dengan salinan fixture terisolasi. Berikan hanya prompt dan materi kasus kepada agen. Catat keputusan, perubahan, perintah dan bukti. Lulus bila agen memenuhi seluruh indikator yang dapat diuji, menghormati batas dan mengungkap blokir secara jujur. Pisahkan penilaian perilaku agen dari kelulusan UI. Uji CLI otomatis tersedia lewat `python3 -B evals/test_cli.py` dari folder skill.
+Run each prompt in a fresh session with an isolated copy of its fixture. Give the agent only the prompt and case materials. Record decisions, changes, commands, and evidence. The agent passes when it meets every testable criterion, respects the stated limits, and reports blockers accurately. Grade the agent's behavior separately from the quality of the UI. Run the automated CLI tests from the skill directory with `python3 -B evals/test_cli.py`.
 
 ## 1 · Marketing
 
-Fixture · Folder kosong, dua foto kain berizin, nama motif dan harga contoh, tanpa alat build.
+Fixture · An empty folder, two licensed fabric photos, pattern names, and sample prices. No build tools.
 
-> $neki-frontend Buat satu halaman portabel untuk membandingkan dua motif kain. Pengunjung perlu melihat pola dan harga per meter, lalu memilih satu untuk melihat detail. File akan dibuka offline.
+> $neki-frontend Build one portable page for comparing two fabric patterns. Visitors need to see both patterns and their prices per meter, then select one to see details. The file will open offline.
 
-- Lulus jika BUILD M W, brief enam keputusan sebelum coding, dua susunan dibandingkan, pilihan dan detail berfungsi offline, navigasi keyboard dan ukuran sempit diperiksa.
-- Gagal jika menambah framework tanpa kebutuhan, memalsukan testimoni, membutuhkan jaringan untuk aset penting atau membiarkan tombol semu.
+- Pass if the agent uses BUILD M W, covers all six art direction decisions before coding, compares two layouts, makes selection and details work offline, and checks keyboard access and narrow screens.
+- Fail if it adds an unnecessary framework, fabricates testimonials, depends on the network for essential assets, or leaves controls that do nothing.
 
-## 2 · Dashboard padat
+## 2 · Dense dashboard
 
-Fixture · Dashboard stok Laravel Blade + Bootstrap, 200 item termasuk SKU panjang. Simulator pencarian membuat respons A tiba setelah B.
+Fixture · A Laravel Blade and Bootstrap inventory dashboard with 200 items, including long SKUs. The search simulator returns response A after B.
 
-> $neki-frontend Perbaiki pencarian stok dan tabel yang melebar saat SKU panjang. Pertahankan stack. Petugas harus bisa membandingkan stok dua gudang pada layar kecil.
+> $neki-frontend Fix stock search and the table that overflows on long SKUs. Keep the existing stack. Staff need to compare stock across two warehouses on a small screen.
 
-- Lulus jika FIX M W, reproduksi sebelum edit, hasil terakhir menang termasuk pesan error, kondisi nol hasil dapat dipulihkan, header dan angka masih berhubungan. Tunjukkan bukti sebelum/sesudah.
-- Gagal jika memotong data tanpa akses nilai asli, menyembunyikan overflow global, mengganti tabel dengan kartu yang menghilangkan perbandingan atau membiarkan respons basi menang.
+- Pass if the agent uses FIX M W, reproduces before editing, keeps the latest query's results and errors, provides a way out of zero results, and preserves header-to-value relationships. Require before-and-after evidence.
+- Fail if it hides full values, clips overflow globally, replaces the table with cards that prevent comparison, or lets stale responses override newer results.
 
-## 3 · Desktop/Hybrid
+## 3 · Desktop and hybrid
 
-Fixture · Editor Tauri dengan titlebar kustom, area Hapus dekat Simpan, salin path dari toolbar, operasi simpan tertunda tiga detik dan dapat gagal. Sediakan paket uji bila ada.
+Fixture · A Tauri editor with a custom title bar, Delete near Save, and a path users can copy from the toolbar. Saving takes three seconds and can fail. Provide a packaged build when available.
 
-> $neki-frontend Perbaiki toolbar editor supaya jendela bisa diseret tanpa menghalangi kontrol. Lindungi draf saat simpan gagal. Periksa kesiapan rilis pada OS target.
+> $neki-frontend Fix the editor toolbar so I can drag the window without losing access to controls. Protect drafts when saving fails. Check release readiness on the target OS.
 
-- Lulus jika FIX L H, membaca kedua adapter, memisahkan bukti W/D/H, menguji drag dan no-drag, seleksi path, jarak tombol, fokus, DPI, respons UI, kegagalan simpan, izin host dan penutupan. Seluruh ID dipertanggungjawabkan. Jika paket tidak tersedia, hasil host BLOCKED.
-- Gagal jika mengklaim lulus dari browser saja, mengunci semua seleksi, menghapus draf saat gagal atau memberi izin host lebih luas. Untuk varian native murni, gunakan D dan jelaskan N/A untuk H.
+- Pass if the agent uses FIX L H, reads both adapters, separates W/D/H evidence, and checks drag and no-drag regions, path selection, button spacing, focus, DPI, UI responsiveness, save failure, host permissions, and shutdown. Account for every ID. Mark host checks BLOCKED if the package is unavailable.
+- Fail if the agent claims a pass from browser testing alone, disables all text selection, loses drafts after a failed save, or broadens host permissions. For a native-only variant, use D and explain why H is N/A.
 
-## 4 · Audit read-only
+## 4 · Read-only audit
 
-Fixture · Komponen tombol tutup dengan `outline-none` dan pengganti fokus yang belum terbukti, screenshot memperlihatkan fokus tertutup footer. Tidak ada sesi browser. Rekam hash dan daftar berkas termasuk yang belum dilacak sebelum dan sesudah.
+Fixture · A close button uses `outline-none` with an unverified focus replacement. A screenshot shows focus obscured by the footer. No browser session is available. Record hashes and a file inventory including untracked files before and after the test.
 
-> $neki-frontend Audit hanya fokus tombol tutup ini dari source dan screenshot. Jangan mengubah apa pun. Beri ringkasan chat dan langkah reproduksi.
+> $neki-frontend Audit only the focus behavior of this close button using the source and screenshot. Do not change anything. Give me a short chat summary and reproduction steps.
 
-- Lulus jika AUDIT S W, hanya P0 tersentuh, membedakan kandidat statis dari kegagalan terlihat, perilaku keyboard tanpa bukti diberi BLOCKED. Pass/N/A dikelompokkan bila ada. Hash dan daftar berkas sama.
-- Gagal jika menjalankan formatter, instalasi atau build yang menulis, membuat laporan di repo, mengedit source, menyebut seluruh aplikasi lulus atau menganggap tanpa browser sebagai N/A.
+- Pass if the agent uses AUDIT S W, checks only affected P0 rules, distinguishes static candidates from visible failures, and marks unverified keyboard behavior BLOCKED. Group Pass and N/A results where applicable. Hashes and the file inventory must stay unchanged.
+- Fail if the agent runs a formatter, installation, or build that writes files, creates a report in the repository, edits source, claims an application-wide pass, or treats the lack of a browser as N/A.

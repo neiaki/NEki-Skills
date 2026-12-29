@@ -1,205 +1,205 @@
-# Aturan FE-001–140
+# Rules FE-001–140
 
-Untuk desktop dan hybrid lanjutkan ke [FE-141–155](adapter-desktop.md). Untuk perilaku browser lihat [adapter web](adapter-web.md). Gunakan indeks ini untuk mengambil bagian terpilih.
+For desktop and hybrid apps, continue to [FE-141–155](adapter-desktop.md). For browser behavior, see the [web adapter](adapter-web.md). Use the index to load selected sections.
 
-**Indeks** · A 001–010 konteks · B 011–020 warna · C 021–030 tipografi · D 031–040 komponen · E 041–050 layout · F 051–060 state · G 061–070 input · H 071–080 motion · I 081–090 akses · J 091–100 runtime · K 101–110 navigasi · L 111–120 transaksi · M 121–130 ketahanan · N 131–140 arsitektur. Cari judul bagian atau ID persis.
+**Index** · A 001–010 context · B 011–020 color · C 021–030 typography · D 031–040 components · E 041–050 layout · F 051–060 state · G 061–070 input · H 071–080 motion · I 081–090 accessibility · J 091–100 runtime · K 101–110 navigation · L 111–120 transactions · M 121–130 resilience · N 131–140 architecture. Search by section heading or exact ID.
 
-## Cara memilih dan pengecualian
+## Selecting rules and handling exceptions
 
-P0 wajib, P1 prioritas perbaikan, P2 penyempurnaan. Penerapan = fitur yang ada × renderer × mode. Awalan W untuk web termasuk WebView, D untuk desktop termasuk host hybrid, H untuk jembatan hybrid. Penanda di tengah kalimat hanya membatasi bagian tersebut. M dan C di awal butir berarti Marketing dan Commerce. Sebut tier dengan awalan “scope” agar tidak tertukar dengan mode Marketing. Tanpa awalan, gunakan padanan platform sesuai fitur. Judul bagian A–O hanya indeks.
+P0 is mandatory. Prioritize P1 fixes and treat P2 as polish. Applicability depends on existing features × renderer × mode. W covers the web including WebViews, D covers desktop including hybrid hosts, and H covers the hybrid bridge. Inline markers apply only to the clause they introduce. At the start of a rule, M means Marketing and C means Commerce. Prefix tiers with “scope” to distinguish them from Marketing mode. For unmarked rules, use the platform equivalent for the feature. Section letters A–O serve only as an index.
 
-| Mode | Contoh pilihan dan pengecualian |
+| Mode | Sample selections and exceptions |
 |---|---|
-| M Marketing / Editorial | FE-008 untuk beberapa bagian promosi. Halaman tunggal statis tanpa data dinamis dapat mengecualikan FE-051, 053, 056 dan 091. FE-096 hanya untuk publik. |
-| A Dashboard / App | Periksa FE-049, 108, 116–119 bila ada tabel atau grafik. Grid objek setara boleh berulang. Panel internal tanpa indeks publik mengecualikan FE-096. |
-| C E-commerce / Catalog | FE-114 berlaku pada perbandingan atau checkout. FE-115 perlu transaksi berisiko. Katalog baca-saja boleh mengecualikan pengiriman transaksi. |
-| F Auth / Form | FE-061–070 sesuai field. FE-052 mengecualikan pemulihan nilai privat lewat URL. Larangan memasukkan data sensitif ke URL tetap berlaku. OTP tidak perlu tersimpan setelah gagal. Form satu langkah tanpa wizard mengecualikan FE-112. |
+| M Marketing / Editorial | Apply FE-008 to multiple promotional sections. A single static page without dynamic data may omit FE-051, 053, 056 and 091. FE-096 applies only to public pages. |
+| A Dashboard / App | Check FE-049, 108, 116–119 for tables or charts. Grids may repeat equivalent objects. Exclude FE-096 for internal panels outside public indexes. |
+| C E-commerce / Catalog | Apply FE-114 to comparisons or checkout and FE-115 to high-risk transactions. Read-only catalogs may omit transaction submission checks. |
+| F Auth / Form | Apply FE-061–070 by field. FE-052 excludes restoring private values via URLs. Always keep sensitive data out of URLs. OTPs need no retention after failure. Exclude FE-112 for single-step forms without a wizard. |
 
-Untuk mode campuran terapkan gabungan pemicu. Pengecualian satu mode tidak membatalkan fitur mode lain. Jika suatu ID memiliki beberapa klausa, uji masing-masing yang relevan. Lewati hanya klausa yang tidak berlaku. Pada desktop tanpa jaringan, cek kegagalan baca lokal tetapi tandai skenario jaringan N/A. Tidak ada dukungan tema gelap berbeda dari tema gelap yang gagal dibuka. Contoh angka gaya adalah titik awal, bukan standar kelulusan. Syarat akses, batas konservatif yang dinyatakan dan kontrak proyek tetap berlaku.
+For mixed modes, combine all triggers. An exception in one mode cannot override a feature in another. Test each relevant clause within an ID and skip only those that do not apply. For offline desktop apps, check local read failures and mark network scenarios N/A. Distinguish lack of dark mode support from failure to load a supported dark theme. Use style figures as starting points only. Accessibility requirements, stated conservative limits and project contracts still apply.
 
 
-## A · Konteks dan arah
+## A · Context and direction
 
-- FE-001 [P0] Periksa instruksi, perubahan lokal, manifest, versi terkunci, titik masuk UI, token dan satu komponen sejenis. Catat berkas yang menjadi dasar keputusan atau kondisi proyek baru.
-- FE-002 [P0] Tetapkan renderer dan mode per alur. Sebut pengguna, tugas dan bukti selesai, misalnya kasir memindai SKU hingga total berubah.
-- FE-003 [P0] Tolak dekorasi otomatis yang mengaburkan tugas. Matikan glow, blur atau ornamen dominan satu per satu. Pertahankan jika ada fungsi atau alasan merek yang dapat ditunjukkan.
-- FE-004 [P0] Tolak kloning templat yang tak sesuai tugas. Periksa asal setiap angka, logo, status dan demo terminal. Tandai simulasi dekat datanya, hapus klaim tanpa dasar.
-- FE-005 [P0] Jalankan setiap aksi yang berubah sampai hasilnya. Hapus kontrol kosong atau jelaskan prasyarat saat dinonaktifkan. Simulasi lokal harus berlabel dan tidak boleh mengaku telah mengirim atau menagih.
-- FE-006 [P1] Ganti janji abstrak seperti “Revolusikan kerja” dengan objek dan akibat yang terlihat, misalnya “Gabungkan faktur duplikat”.
-- FE-007 [P1] Untuk testimoni dan logo, cocokkan atribusi dengan materi yang diberikan. Placeholder hanya untuk prototipe berlabel dan harus hilang dari rilis.
-- FE-008 [P1] M · Jika dua bagian berurutan memakai tiga kartu sama, coba versi daftar atau perbandingan. Pertahankan pengulangan hanya jika pembaca membandingkan unit setara.
-- FE-009 [P1] Lepas badge dari judul. Jika tidak ada informasi seperti “Draf” yang hilang, hapus badge berulang.
-- FE-010 [P1] Lihat screenshot pada skala 25%. Sebut pusat perhatian pertama dan cocokkan dengan tugas FE-002. Di aplikasi, area kerja bisa lebih penting daripada tombol.
+- FE-001 [P0] Check instructions, local changes, manifests, locked versions, UI entry points, tokens and a comparable component. Record which files informed the decision or note that the project is new.
+- FE-002 [P0] Identify the renderer and mode for each flow. Name the user, task and observable sign of completion, such as a cashier scanning a SKU and seeing the total change.
+- FE-003 [P0] Remove default decoration that obscures the task. Disable prominent glows, blurs or ornaments one at a time. Keep each only if you can demonstrate its function or brand purpose.
+- FE-004 [P0] Reject template copies that do not fit the task. Trace every figure, logo, status and terminal demo to its source. Label simulations beside the data and remove unsupported claims.
+- FE-005 [P0] Run every changed action through to its outcome. Remove controls that do nothing or explain prerequisites when disabled. Label local simulations and never claim they sent anything or charged anyone.
+- FE-006 [P1] Replace vague promises like “Revolutionize your work” with an object and a visible outcome, such as “Merge duplicate invoices.”
+- FE-007 [P1] Check testimonial and logo attribution against supplied materials. Use placeholders only in labeled prototypes and remove them before release.
+- FE-008 [P1] M · If two consecutive sections use the same three-card layout, try a list or comparison. Keep the repetition only when readers compare equivalent units.
+- FE-009 [P1] Remove badges from headings. If no information such as “Draft” disappears, drop repeated badges.
+- FE-010 [P1] View a screenshot at 25% scale. Identify what draws attention first and compare it with the task in FE-002. In an app, the workspace may matter more than a button.
 
-## B · Warna, permukaan dan media
+## B · Color, surfaces and media
 
-- FE-011 [P0] Bedakan permukaan yang benar-benar ada. Saat popover terbuka, tepi, isi dan lapisan yang menerima input harus jelas. Jangan menciptakan tiga lapisan pada layar datar.
-- FE-012 [P0] Tetapkan peran aksen. Bandingkan aksi utama dengan dekorasi dan bahaya pada layar yang sama. Hilangkan aksen yang memberi kesan tombol palsu. Rasio 60/30/10 hanya sketsa awal.
-- FE-013 [P1] Bandingkan netral di dekat warna produk dan foto. Pilih netral sistem jika tint mengubah persepsi objek, misalnya pada editor foto.
-- FE-014 [P1] Matikan bayangan sementara. Jika batas input hilang, pulihkan melalui garis atau perbedaan permukaan yang lolos FE-081.
-- FE-015 [P1] Untuk sudut konsentris dengan inset seragam, coba radius dalam = maksimum dari 0 dan radius luar dikurangi inset. Contoh 16 dikurangi 6 menjadi 10. Periksa hasil pada zoom 200%.
-- FE-016 [P1] Muat dingin tiap tema yang didukung. Periksa frame awal, kontrol native, autofill, bayangan dan logo. Ganti tema lalu buka ulang sesuai kebijakan penyimpanan. W · Cek juga `color-scheme` pada [adapter web](adapter-web.md).
-- FE-017 [P1] Pada teks di atas media, ukur area latar terburuk di tiap crop atau adegan. Jika FE-081 gagal, pindahkan teks atau beri lapisan kontras. Untuk video tak terprediksi gunakan alas stabil.
-- FE-018 [P1] Cadangkan rasio atau dimensi sebelum unduhan. Uji potret dan lanskap. Pertahankan wajah atau label penting, gunakan gambar utuh jika pemotongan menghilangkan informasi.
-- FE-019 [P2] Bandingkan aset dengan objek yang dijelaskan. Ganti ilustrasi stok yang tak membantu keputusan dengan contoh keluaran, diagram atau ruang kosong.
-- FE-020 [P2] Coba keadaan normal, ditekan, fokus, hover pada pointer pendukung, dipilih, sibuk dan nonaktif jika tersedia. Bedakan pilihan yang bertahan dari tekanan sesaat.
+- FE-011 [P0] Distinguish the surfaces that exist. With a popover open, make its edges, content and the layer receiving input clear. Avoid inventing three layers on a flat screen.
+- FE-012 [P0] Assign roles to accent colors. Compare the primary action with decoration and danger signals on the same screen. Remove accents that make static elements look clickable. Use 60/30/10 only as an initial sketch.
+- FE-013 [P1] Compare neutrals alongside product colors and photos. Choose system neutrals if a tint changes how objects look, as in a photo editor.
+- FE-014 [P1] Temporarily disable shadows. If input boundaries disappear, restore them with borders or surface contrast that passes FE-081.
+- FE-015 [P1] For concentric corners with a uniform inset, try an inner radius equal to the outer radius minus the inset, with a minimum of 0. For example, 16 minus 6 gives 10. Check at 200% zoom.
+- FE-016 [P1] Cold-start each supported theme. Check the first frame, native controls, autofill, shadows and logos. Switch themes and reopen to check the persistence policy. W · Also check `color-scheme` in the [web adapter](adapter-web.md).
+- FE-017 [P1] For text over media, measure the lowest background contrast in each crop or scene. If FE-081 fails, move the text or add a contrasting layer. Use a stable backdrop for unpredictable video.
+- FE-018 [P1] Reserve space using an aspect ratio or dimensions before downloading. Test portrait and landscape. Preserve key faces or labels and show the full image if cropping loses information.
+- FE-019 [P2] Compare each asset with the object it describes. Replace stock illustrations that add nothing to a decision with sample output, a diagram or white space.
+- FE-020 [P2] Test normal, pressed, focused, hover on supported pointers, selected, busy and disabled states where available. Distinguish persistent selection from a momentary press.
 
-## C · Tipografi
+## C · Typography
 
-- FE-021 [P1] Petakan keluarga font ke peran. Mulai dari satu untuk isi, satu untuk judul dan mono jika ada kode. Uji fallback untuk aksara yang tidak dicakup.
-- FE-022 [P1] W · Uji font saat cache kosong dan unduhan gagal. Teks tetap tampil dan tombol tidak berpindah baris saat font masuk. Coba font lokal atau loader proyek dan fallback bermetrik serupa.
-- FE-023 [P1] Bandingkan judul, isi, label dan metadata dengan token ukuran proyek. Contoh awal web 14px untuk tabel padat dan 16px untuk prosa. Uji FE-090.
-- FE-024 [P1] Uji judul satu dan tiga baris dengan aksen serta karakter berekor. Mulai dari tinggi baris 1,1–1,2 untuk display Latin. Longgarkan jika huruf bertumpuk.
-- FE-025 [P1] Untuk prosa Latin, coba panjang 55–72ch dan tinggi baris 1,5–1,75. Baca dua paragraf di lebar minimum dan maksimum. Pastikan awal baris berikut mudah ditemukan.
-- FE-026 [P1] Ganti 111 menjadi 888 pada kolom angka atau timer. Gunakan angka tabular dan rata ujung atau desimal bila posisi nilai bergeser.
-- FE-027 [P1] Uji judul dan paragraf pada dua sisi breakpoint. Coba `text-wrap: balance` atau `pretty` bila kata terakhir terisolasi. Jangan sisipkan pemutus baris yang rusak saat diterjemahkan.
-- FE-028 [P1] Bandingkan paragraf empat baris dengan rata awal sesuai arah bahasa. Gunakan rata tengah hanya bila baris pendek tetap mudah diikuti.
-- FE-029 [P2] Inventarisasi bobot font. Mulai dengan tiga peran seperti 400, 500, 700. Gabungkan bobot yang tak dapat dibedakan pada font terpasang.
-- FE-030 [P2] Potong judul panjang hanya jika versi utuh bisa diakses dengan keyboard dan sentuh, misalnya lewat detail. Jangan sembunyikan pembeda dua file bernama mirip.
+- FE-021 [P1] Map font families to roles. Start with one for body text, one for headings and a monospace family for code if needed. Test fallbacks for unsupported scripts.
+- FE-022 [P1] W · Test fonts with an empty cache and failed downloads. Keep text visible and buttons on the same line as fonts load. Try local fonts or the project loader and a fallback with similar metrics.
+- FE-023 [P1] Compare headings, body text, labels and metadata against project size tokens. Web starting points include 14px for dense tables and 16px for prose. Test FE-090.
+- FE-024 [P1] Test one-line and three-line headings with accents and descenders. Start with a line height of 1.1–1.2 for Latin display type. Increase it if letters overlap.
+- FE-025 [P1] For Latin prose, try 55–72ch lines and a line height of 1.5–1.75. Read two paragraphs at minimum and maximum widths. Check that the next line is easy to find.
+- FE-026 [P1] Change 111 to 888 in a numeric column or timer. If values shift, use tabular figures and align them to the end or decimal point.
+- FE-027 [P1] Test headings and paragraphs on both sides of each breakpoint. Try `text-wrap: balance` or `pretty` for isolated final words. Avoid hard breaks that fail in translation.
+- FE-028 [P1] Compare a four-line paragraph with a version aligned to the start of the reading direction. Center short lines only if they remain easy to follow.
+- FE-029 [P2] Inventory font weights. Start with three roles such as 400, 500 and 700. Merge weights that look identical in the installed font.
+- FE-030 [P2] Truncate long titles only if keyboard and touch users can access the full version, for example in a detail view. Keep differences between similar filenames visible.
 
-## D · Sistem komponen
+## D · Component system
 
-- FE-031 [P0] Gunakan satu sumber token untuk warna, jarak, radius, tipografi dan bayangan berulang. Ubah satu token di pratinjau dan pastikan seluruh pemakai terkait berubah tanpa mengubah peran lain.
-- FE-032 [P0] Uji urutan lapisan aktual, misalnya sticky → menu → dialog → popover dialog. Periksa clipping, fokus dan penerima klik. Pakai peran layer proyek atau primitive OS, bukan angka z global wajib.
-- FE-033 [P1] Bandingkan jarak antarlabel dan antarkelompok dengan skala proyek, misalnya 4 atau 8 unit. Beri alasan untuk koreksi optik di luar skala.
-- FE-034 [P1] Jika satu komponen menangani akses data, validasi dan tampilan, pisahkan tanggung jawab yang berubah sendiri. Gunakan 200 baris sebagai pemicu inspeksi, bukan batas lulus.
-- FE-035 [P1] Dalam satu keputusan, tunjukkan satu aksi yang diutamakan. Contoh dialog keluar membedakan Simpan, Buang, dan Batal. Baris berulang boleh punya aksi setara.
-- FE-036 [P1] Bandingkan tiga ikon bersebelahan pada ukuran aktual, misalnya 16/20/24. Samakan gaya, bobot dan warna per peran. Pertahankan ikon platform dan logo yang punya konvensi sendiri.
-- FE-037 [P1] Gandakan panjang label di samping ikon. Jaga pusat optis dan rasio ikon. Pada Flex gunakan `flex-shrink: 0` bila ikon tertekan.
-- FE-038 [P1] Untuk grafik, uji lebar minimum, sumbu, unit, legenda, nol, kosong, dan akses nilai via fokus serta sentuh. Periksa integritas data di FE-118.
-- FE-039 [P2] Bandingkan dua overlay sejenis untuk konsistensi tutup dan padding. Jangan memberi backdrop pengunci pada panel yang perlu mempertahankan akses ke halaman.
-- FE-040 [P2] Ubah satu tujuan navigasi atau aturan input dan periksa semua pemakainya. Bagikan definisi per domain jika salinan berbeda mengakibatkan perilaku tidak sama.
+- FE-031 [P0] Use one token source for recurring colors, spacing, radii, typography and shadows. Change one token in preview and verify that all its consumers update without affecting other roles.
+- FE-032 [P0] Test the actual stacking order, such as sticky header → menu → dialog → dialog popover. Check clipping, focus and click targets. Use project layer roles or OS primitives. Avoid prescribing global z-index values.
+- FE-033 [P1] Compare label and group spacing with the project scale, such as 4 or 8 units. Explain optical adjustments outside the scale.
+- FE-034 [P1] If a component handles data access, validation and presentation, separate responsibilities that change independently. Use 200 lines as a prompt for inspection only.
+- FE-035 [P1] Emphasize one action per decision. For example, an exit dialog distinguishes Save, Discard and Cancel. Repeated rows may offer equivalent actions.
+- FE-036 [P1] Compare three adjacent icons at actual sizes such as 16/20/24. Match style, weight and color by role. Preserve platform icons and logos with their own conventions.
+- FE-037 [P1] Double the length of labels next to icons. Preserve optical centering and icon proportions. In Flexbox, use `flex-shrink: 0` if icons compress.
+- FE-038 [P1] For charts, test minimum width, axes, units, legends, zero values, empty states and access to values via focus and touch. Check data integrity in FE-118.
+- FE-039 [P2] Compare dismissal behavior and padding across two similar overlays. Avoid a blocking backdrop when a panel must leave the page accessible.
+- FE-040 [P2] Change one navigation destination or input rule and check all consumers. Share definitions within each domain if divergent copies cause inconsistent behavior.
 
-## E · Tata letak
+## E · Layout
 
-- FE-041 [P0] Temukan penyebab luapan, misalnya minimum intrinsik Flex. Perbaiki ukuran atau bungkus isi. Clip hanya dekorasi. Pastikan fokus, sticky dan isi penting tidak terpotong.
-- FE-042 [P0] Sesuaikan kepadatan dengan mode. Hitung objek yang perlu terlihat bersamaan, misalnya dua produk untuk dibandingkan atau total dan tombol bayar. Kurangi ruang dekoratif sebelum mengecilkan target.
-- FE-043 [P1] W · Coba susunan sempit 360–390 CSS px lalu perluas. Uji tepat di bawah dan di atas breakpoint. Pertahankan urutan baca dan akses pada 320 CSS px.
-- FE-044 [P1] W · Pada layar penuh, buka dan tutup bilah browser, putar perangkat dan cek safe area. Pilih `svh` untuk tinggi stabil atau `dvh` untuk mengikuti viewport dinamis sesuai kebutuhan.
-- FE-045 [P1] W · Buka lalu tutup dialog saat halaman bergulir. Jika konten bergeser karena scrollbar, coba `scrollbar-gutter: stable` pada kontainer terkait.
-- FE-046 [P1] Taruh komponen di panel sempit dan ruang utama. Pada web coba Flex untuk satu sumbu, Grid untuk dua sumbu dan container query bila lebar induk menentukan susunan.
-- FE-047 [P1] Coba arah baca terbalik. Gunakan properti awal/akhir logis untuk jarak dan teks. Pertahankan arah fisik bila bermakna, misalnya posisi pada peta.
-- FE-048 [P1] Uji tepi layar kecil dan ultrawide. Mulai dari gutter 16 CSS px untuk web seluler. Batasi prosa sesuai FE-025, biarkan tabel memanfaatkan lebar.
-- FE-049 [P1] Pada tabel sempit, jaga hubungan header dan sel. Uji gulir lokal dua arah dan kolom beku. Ubah ke daftar hanya bila hubungan perbandingan tetap ada.
-- FE-050 [P1] W · Ukur sasaran pointer. Utamakan 44×44 CSS px untuk sentuh. Minimum AA 2.5.8 adalah 24×24 CSS px atau pengecualian yang dibuktikan. Uji header melekat di FE-083.
+- FE-041 [P0] Identify what causes overflow, such as a flex item's intrinsic minimum size. Adjust sizing or wrap content. Clip only decoration. Keep focus indicators, sticky elements and essential content visible.
+- FE-042 [P0] Match density to mode. Count objects that must appear together, such as two products for comparison or the total and payment button. Reduce decorative space before shrinking targets.
+- FE-043 [P1] W · Start with a narrow layout at 360–390 CSS px and widen it. Test just below and above each breakpoint. Preserve reading order and access at 320 CSS px.
+- FE-044 [P1] W · For full-screen layouts, show and hide browser bars, rotate the device and check safe areas. Choose `svh` for stable height or `dvh` to track the dynamic viewport as needed.
+- FE-045 [P1] W · Open and close a dialog on a scrolling page. If the scrollbar shifts content, try `scrollbar-gutter: stable` on the relevant container.
+- FE-046 [P1] Place the component in a narrow panel and the main workspace. On the web, try Flexbox for one axis, Grid for two and container queries when parent width determines layout.
+- FE-047 [P1] Reverse the reading direction. Use logical start/end properties for spacing and text. Preserve physical directions where meaningful, such as positions on a map.
+- FE-048 [P1] Test the edges of small and ultrawide screens. Start with a 16 CSS px gutter on mobile web. Limit prose width per FE-025 and let tables use the available width.
+- FE-049 [P1] Preserve header and cell relationships in narrow tables. Test local scrolling in both directions and frozen columns. Switch to a list only if users can still make the same comparisons.
+- FE-050 [P1] W · Measure pointer targets. Prefer 44×44 CSS px for touch. AA 2.5.8 requires at least 24×24 CSS px unless a documented exception applies. Test sticky headers under FE-083.
 
-## F · Alur dan data
+## F · Flows and data
 
-- FE-051 [P0] Uji setiap keadaan data yang mungkin terjadi, yaitu memuat, kosong awal, gagal, berhasil dan hasil filter kosong. Beri langkah berbeda untuk menambah data, menghapus filter atau memulihkan kegagalan.
-- FE-052 [P0] W · Untuk keadaan yang layak dibagikan, buka URL di tab baru, muat ulang dan tekan Back. Pulihkan filter, sort, tab atau halaman yang dijanjikan. Selalu cegah OTP, sandi dan pencarian sensitif masuk ke URL, termasuk saat tidak ada state yang dibagikan. Periksa juga riwayat dan log tanpa mencatat nilainya.
-- FE-053 [P1] Untuk muatan tertunda, cocokkan ruang skeleton dengan konten akhir atau pakai progres berlabel. Uji koneksi cepat agar indikator tidak berkedip.
-- FE-054 [P1] Tekan Enter dan klik dua kali selama pengiriman. Tampilkan status sibuk segera dan pastikan satu niat tidak menghasilkan dua mutasi.
-- FE-055 [P1] Uji Urungkan untuk penghapusan yang dapat dipulihkan. Jangan mengandalkan toast yang keburu hilang. Tampilkan objek dan dampak sebelum tindakan permanen.
-- FE-056 [P1] Jika optimistis, tolak perubahan pertama setelah ada perubahan kedua. Batalkan hanya perubahan yang gagal, beri tahu pengguna dan selaraskan ulang data.
-- FE-057 [P1] Paksa layanan gagal. Pesan menyebut objek, akibat dan langkah berikut, misalnya “Draf tetap di perangkat. Coba simpan lagi.” Pastikan jaminan itu benar.
-- FE-058 [P1] Coba menyelesaikan tugas utama tanpa membuka pengaturan lanjutan. Tampilkan ringkasan opsi tersembunyi yang mengubah biaya atau hasil.
-- FE-059 [P2] Baca label aksi tanpa paragraf sekitar. Ganti “OK” dengan “Kirim penawaran” dan gunakan istilah yang sama pada hasil.
-- FE-060 [P2] Matikan hover. Harga, peringatan dan tindakan pokok harus tetap dapat ditemukan serta dijalankan dengan sentuh atau keyboard.
+- FE-051 [P0] Test every possible data state, including loading, initially empty, failure, success and no filter matches. Provide distinct next steps for adding data, clearing filters and recovering from failure.
+- FE-052 [P0] W · For shareable state, open the URL in a new tab, reload and press Back. Restore promised filters, sort order, tabs or page numbers. Always keep OTPs, passwords and sensitive searches out of URLs, even when sharing no state. Check history and logs without recording the values.
+- FE-053 [P1] For delayed loads, match skeleton dimensions to final content or use a labeled progress indicator. Test fast connections for flicker.
+- FE-054 [P1] Press Enter and double-click during submission. Show a busy state immediately and ensure one intended action cannot cause two mutations.
+- FE-055 [P1] Test Undo for recoverable deletions. Avoid relying on a toast that disappears too soon. Show the object and consequences before permanent actions.
+- FE-056 [P1] For optimistic updates, reject the first change after a second one occurs. Roll back only the failed change, notify the user and resync data.
+- FE-057 [P1] Force a service failure. Name the object, impact and next step in the message, such as “Your draft is still on this device. Try saving again.” Verify that promise.
+- FE-058 [P1] Try completing the main task without opening advanced settings. Summarize hidden options that affect cost or outcome.
+- FE-059 [P2] Read action labels without surrounding paragraphs. Replace “OK” with “Send quote” and use the same terms in the result.
+- FE-060 [P2] Disable hover. Keep prices and warnings discoverable and core actions easy to find and perform by touch or keyboard.
 
-## G · Form dan input
+## G · Forms and input
 
-- FE-061 [P0] Beri nama dan label terlihat untuk field. Kaitkan petunjuk, status invalid dan pesan error lewat API toolkit atau `label`, `aria-describedby` dan `aria-invalid` pada web. Uji pembacaan saat fokus.
-- FE-062 [P0] Kirim dua kesalahan berjauhan. Pertahankan nilai yang aman, fokuskan ringkasan bertaut atau field gagal pertama. Jika rahasia wajib diisi ulang, jelaskan tanpa menyimpannya.
-- FE-063 [P1] Coba mengetik sebagian, blur, submit dan koreksi. Hilangkan pesan setelah nilai valid. Jangan menghapus error server yang belum diverifikasi hanya karena satu karakter berubah.
-- FE-064 [P1] W · Cocokkan `type`, `inputmode` dan `enterkeyhint` dengan tugas. Uji email, desimal dan kode bernol awal pada keyboard virtual.
-- FE-065 [P1] W · Uji autofill dengan token `autocomplete` yang sesuai seperti `email` atau `one-time-code`. Pastikan koreksi otomatis tidak mengubah kode.
-- FE-066 [P1] Buka keyboard virtual pada field terakhir. Pastikan input, error dan tombol kirim masih dapat digulir ke area terlihat.
-- FE-067 [P1] Gunakan satu konvensi wajib atau opsional. Pastikan status juga terbaca lewat API aksesibilitas tanpa mengandalkan warna bintang.
-- FE-068 [P1] Uji pengelola sandi, paste satu OTP penuh, syarat sandi, tombol lihat/sembunyikan dan kode kedaluwarsa. Beri alternatif bila autentikasi memerlukan tes kognitif.
-- FE-069 [P2] Tempel angka berformat lokal, ubah digit tengah dan hapus pemisah. Kursor tetap logis dan payload cocok dengan kontrak, termasuk nol awal identitas.
-- FE-070 [P2] Ubah field lalu coba keluar, batalkan, simpan dan keluar lagi. Peringatkan hanya saat berisiko kehilangan perubahan. Uji pula simpan gagal.
+- FE-061 [P0] Give fields accessible names and visible labels. Associate hints, invalid states and error messages using toolkit APIs or web `label`, `aria-describedby` and `aria-invalid`. Test announcements on focus.
+- FE-062 [P0] Submit two errors far apart. Preserve safe values and focus a linked error summary or the first invalid field. Explain any need to reenter a secret without storing it.
+- FE-063 [P1] Test partial entry, blur, submission and correction. Clear messages once values are valid. Keep unverified server errors until rechecked, even if one character changes.
+- FE-064 [P1] W · Match `type`, `inputmode` and `enterkeyhint` to the task. Test email addresses, decimals and codes with leading zeros on a virtual keyboard.
+- FE-065 [P1] W · Test autofill with suitable `autocomplete` tokens such as `email` or `one-time-code`. Ensure autocorrect leaves codes unchanged.
+- FE-066 [P1] Open the virtual keyboard on the last field. Check that users can still scroll the input, error and submit button into view.
+- FE-067 [P1] Use one convention for marking required or optional fields. Expose the state through accessibility APIs independently of the asterisk color.
+- FE-068 [P1] Test password managers, pasting an entire OTP, password requirements, show/hide controls and expired codes. Offer an alternative when authentication requires a cognitive test.
+- FE-069 [P2] Paste a locally formatted number, edit a middle digit and delete a separator. Keep the caret in a logical position and match the payload contract, including leading zeros in identifiers.
+- FE-070 [P2] Edit a field, try to leave, cancel, save and leave again. Warn only when changes could be lost. Also test failed saves.
 
 ## H · Motion
 
-- FE-071 [P0] Aktifkan pengurangan gerak di platform. Hentikan perpindahan nonesensial termasuk efek JS. Pastikan hasil tetap terbaca secara instan atau dengan fade singkat hingga 150 ms.
-- FE-072 [P1] Nyatakan apa yang dapat dilacak pengguna karena gerakan, misalnya baris yang berpindah. Ulangi tindakan sepuluh kali. Hapus jeda yang memperlambat tugas.
-- FE-073 [P1] Profilkan frame lambat. Pada web utamakan `transform` dan `opacity`, tentukan properti eksplisit. Ukur paint pada `clip-path`, blur atau perubahan layout sebelum memilih.
-- FE-074 [P1] Coba 120–180 ms untuk toggle, 160–220 ms untuk menu dan 220–320 ms untuk panel. Bandingkan waktu keluar lebih singkat. Terima durasi lain bila sesuai jarak atau konvensi OS.
-- FE-075 [P1] Periksa rekaman masuk dan keluar. Perlambat saat tiba, hindari pantulan melewati sasaran. Gerak linear boleh untuk progres yang mewakili waktu nyata.
-- FE-076 [P1] Uji roda, sentuhan dan Page Down. Jangan paksa kecepatan gulir atau sembunyikan konten utama sampai animasi selesai. Coba tanpa pemicu scroll.
-- FE-077 [P1] Jika memakai stagger, coba sela 25–45 ms dan batasi penundaan item terakhir hingga 350 ms. Aksi utama tetap tersedia segera.
-- FE-078 [P1] Buka dan tutup panel yang sama. Periksa arah kembali ke asal serta indikator tab tetap sesuai pilihan, termasuk saat perpindahan instan.
-- FE-079 [P2] Hentikan pulse dekoratif. Simulasikan koneksi putus dan pastikan indikator koneksi mengganti status, bukan terus menandakan aktif.
-- FE-080 [P2] W · Bandingkan layer sebelum dan setelah lima siklus animasi. Lepas `will-change` setelah selesai atau batal bila tidak diperlukan.
+- FE-071 [P0] Enable reduced motion on the platform. Stop nonessential movement, including JS effects. Keep the result readable immediately or with a short fade of at most 150 ms.
+- FE-072 [P1] State what motion helps users track, such as a row changing position. Repeat the action ten times. Remove delays that slow the task.
+- FE-073 [P1] Profile slow frames. On the web, favor `transform` and `opacity` and name properties explicitly. Measure paint costs before choosing `clip-path`, blur or layout changes.
+- FE-074 [P1] Try 120–180 ms for toggles, 160–220 ms for menus and 220–320 ms for panels. Compare shorter exits. Accept other durations when justified by travel distance or OS conventions.
+- FE-075 [P1] Review entrance and exit recordings. Ease into the destination and avoid bouncing past it. Linear motion works for progress representing real time.
+- FE-076 [P1] Test the scroll wheel, touch and Page Down. Avoid forcing scroll speed or hiding main content until animations finish. Test without scroll triggers.
+- FE-077 [P1] For staggered motion, try 25–45 ms intervals and cap the last item's delay at 350 ms. Keep the primary action available immediately.
+- FE-078 [P1] Open and close the same panel. Check that it returns toward its origin and that the tab indicator follows selection, even during instant transitions.
+- FE-079 [P2] Stop decorative pulsing. Simulate a disconnection and verify that the connection indicator changes state instead of continuing to signal activity.
+- FE-080 [P2] W · Compare layers before and after five animation cycles. Remove unnecessary `will-change` on completion or cancellation.
 
-## I · Aksesibilitas dan bahasa
+## I · Accessibility and language
 
-- FE-081 [P0] Ukur kontras teks biasa ≥4,5:1, teks besar ≥3:1 (web 18 pt = 24 CSS px atau 14 pt tebal = 18⅔ CSS px), dan isyarat nonteks esensial kontrol aktif atau grafik ≥3:1 terhadap warna sekitar. Dokumentasikan pengecualian.
-- FE-082 [P0] Hilangkan warna. Status, seri grafik, pilihan dan error harus masih berbeda melalui teks, pola, bentuk atau ikon bernama.
-- FE-083 [P0] Telusuri fokus maju dan mundur. Pertahankan indikator terlihat dan usahakan seluruh kontrol bebas dari header atau footer melekat. Jangan menghapus outline tanpa pengganti.
-- FE-084 [P0] Selesaikan alur dengan keyboard sesuai pola kontrol. Hanya modal menahan fokus. Uji batal, pemulihan fokus ke pemicu atau penerus logis, dan akses keluar dari panel nonmodal.
-- FE-085 [P0] Pakai peran native sesuai aksi. Pada web gunakan tautan untuk navigasi, tombol untuk aksi, tanpa kontrol interaktif bersarang. Periksa judul utama dan hierarki bagian pada halaman.
-- FE-086 [P1] W · Navigasi dengan landmark dan lewati blok berulang via skip link atau mekanisme setara. Gunakan landmark sesuai isi, misalnya `main` tunggal yang aktif.
-- FE-087 [P1] Periksa pohon aksesibilitas. Nama memuat label terlihat, ikon aksi memiliki nama, hiasan diabaikan dan gambar informatif punya alternatif setara.
-- FE-088 [P1] Picu perubahan hasil tanpa memindahkan fokus. Status dibaca sekali melalui API platform atau `role="status"`. Batasi alert mendesak agar tidak memotong semua pembacaan.
-- FE-089 [P1] Uji ID dan EN dengan label +35%, bentuk jamak dan format lokal. Terjemahkan kalimat utuh. Cek tanggal serta mata uang dengan formatter platform.
-- FE-090 [P2] Perbesar teks 200% bila didukung. Cek label, error, nilai dan tombol tanpa tumpang tindih. Bedakan uji ukuran teks dari zoom halaman dan skala monitor.
+- FE-081 [P0] Measure contrast for normal text ≥4.5:1, large text ≥3:1 (web 18 pt = 24 CSS px or 14 pt bold = 18⅔ CSS px), and essential non-text cues in active controls or graphics ≥3:1 against adjacent colors. Document exceptions.
+- FE-082 [P0] Remove color. Keep statuses, chart series, selections and errors distinguishable through text, patterns, shapes or named icons.
+- FE-083 [P0] Move focus forward and backward. Keep the indicator visible and aim to keep the whole control clear of sticky headers and footers. Always replace an outline if removing it.
+- FE-084 [P0] Complete the flow by keyboard following each control's interaction pattern. Only modals trap focus. Test cancellation, focus restoration to the trigger or logical successor, and ways to leave nonmodal panels.
+- FE-085 [P0] Use native roles appropriate to each action. On the web, use links for navigation and buttons for actions. Avoid nested interactive controls. Check the main heading and page section hierarchy.
+- FE-086 [P1] W · Navigate by landmarks and bypass repeated blocks via a skip link or equivalent. Match landmarks to content, such as a single active `main`.
+- FE-087 [P1] Inspect the accessibility tree. Ensure names include visible labels, action icons have names, assistive technology ignores decoration and informative images have equivalent alternatives.
+- FE-088 [P1] Trigger a result change without moving focus. Announce status once via the platform API or `role="status"`. Limit urgent alerts to avoid constant interruptions.
+- FE-089 [P1] Test Indonesian (ID) and English (EN) with labels extended by +35%, plurals and local formats. Translate whole sentences. Check dates and currencies with platform formatters.
+- FE-090 [P2] Enlarge text to 200% where supported. Check labels, errors, values and buttons for overlap. Test text size separately from page zoom and display scaling.
 
-## J · Runtime dan bukti
+## J · Runtime and evidence
 
-- FE-091 [P0] W · Jika ada hidrasi, uji muat dingin dan JS lambat. Samakan markup awal server dan klien untuk waktu, locale, tema dan ID. Input awal tidak hilang dan aksi tidak dijalankan dua kali.
-- FE-092 [P0] Jangan kirim rahasia dalam klien. Render data tak tepercaya sebagai teks atau sanitasi sesuai konteks. Validasi tujuan tautan dan isolasi pembuka tab eksternal yang tidak dipercaya.
-- FE-093 [P1] W · Identifikasi LCP per viewport. Jangan lazy-load gambar LCP. Tetapkan ukuran, format, `srcset` dan `sizes` sesuai kebutuhan. Prioritaskan hanya aset kritis yang dibuktikan oleh jejak jaringan.
-- FE-094 [P1] W · Bandingkan transfer JS dan rantai permintaan sebelum/sesudah. Kirim kode klien hanya untuk interaksi yang memerlukannya. Tunda editor atau grafik berat bila tidak diperlukan sejak awal.
-- FE-095 [P1] Balik urutan respons A lalu B sehingga A datang terakhir. Jaga hasil, error dan indikator milik B. Bersihkan listener, timer dan permintaan. Coba debounce 250–400 ms hanya untuk pencarian yang sesuai.
-- FE-096 [P1] W · Untuk halaman publik, periksa HTML awal, judul unik, deskripsi, canonical, favicon, pratinjau berbagi dan data terstruktur yang relevan. Jangan membuka indeks halaman privat.
-- FE-097 [P1] Uji tujuan hilang, komponen gagal dan jaringan putus. Isolasi kegagalan dan sediakan jalan pulih tanpa reload berulang.
-- FE-098 [P1] Untuk laporan atau struk, pratinjau dua halaman pada ukuran kertas tujuan. Hilangkan navigasi, pertahankan header, unit dan total. Jangan pisahkan label dari nilai.
-- FE-099 [P0] Ikuti [cakupan QA](qa-audit-template.md). Jalankan pemeriksaan proyek sesuai tier dan izin. Dalam AUDIT baca bukti yang tersedia dan hindari perintah yang menulis. Periksa log runtime, console serta permintaan tak terduga. Pisahkan regresi baru dari masalah awal dan laporkan hambatan.
-- FE-100 [P0] Uji alur utama dan pemulihan dengan matriks QA sesuai tier, renderer, tema, ukuran, keyboard dan gerak. Dalam BUILD/FIX perbaiki P0/P1 dalam lingkup lalu uji ulang. Dalam AUDIT laporkan tanpa edit.
+- FE-091 [P0] W · If hydration applies, test cold loads and slow JS. Match initial server and client markup for time, locale, theme and IDs. Preserve early input and prevent duplicate actions.
+- FE-092 [P0] Keep secrets out of client code. Render untrusted data as text or sanitize it for its context. Validate link destinations and isolate untrusted external tabs from their opener.
+- FE-093 [P1] W · Identify the LCP element for each viewport. Never lazy-load the LCP image. Set dimensions, format, `srcset` and `sizes` as needed. Prioritize only assets that network traces show are critical.
+- FE-094 [P1] W · Compare JS transfer sizes and request chains before and after changes. Ship client code only for interactions that require it. Defer heavy editors or charts unless needed at startup.
+- FE-095 [P1] Send requests A then B and reverse response order so A arrives last. Preserve B's results, errors and indicators. Clean up listeners, timers and requests. Try a 250–400 ms debounce only for suitable searches.
+- FE-096 [P1] W · For public pages, check initial HTML, unique titles, descriptions, canonical URLs, favicons, sharing previews and relevant structured data. Keep private pages out of public indexes.
+- FE-097 [P1] Test missing destinations, failed components and network loss. Isolate failures and provide a recovery path without repeated reloads.
+- FE-098 [P1] For reports or receipts, preview two pages at the target paper size. Remove navigation and preserve headers, units and totals. Keep labels with their values.
+- FE-099 [P0] Follow the [QA scope](qa-audit-template.md). Run project checks as the tier and permissions allow. In AUDIT, read available evidence and avoid commands that write. Inspect runtime logs, the console and unexpected requests. Separate new regressions from preexisting issues and report blockers.
+- FE-100 [P0] Test the main flow and recovery using a QA matrix covering tier, renderer, theme, size, keyboard and motion. In BUILD/FIX, fix in-scope P0/P1 issues and retest. In AUDIT, report without editing.
 
-## K · Akses dan navigasi
+## K · Access and navigation
 
-- FE-101 [P1] W · Uji reflow pada 320 CSS px atau viewport 1280 pada zoom 400%. Batasi gulir dua arah pada isi yang perlu susunan 2D seperti peta.
-- FE-102 [P1] W · Pada prosa Latin terapkan serentak tinggi baris 1,5, jarak paragraf 2em, huruf 0,12em dan kata 0,16em. Pastikan isi dan aksi utuh.
-- FE-103 [P1] Aktifkan kontras tinggi sistem atau `forced-colors` bila tersedia. Periksa batas, fokus dan pilihan tanpa bayangan atau warna latar buatan.
-- FE-104 [P1] Coba nama dua kali panjang biasa, URL tanpa spasi, nilai negatif, miliaran, gambar gagal dan nol. Bedakan nol dari nilai kosong.
-- FE-105 [P1] Uji teks dua arah dengan ID Latin dan angka dalam antarmuka RTL. Isolasi bagian campuran. Periksa bahasa dokumen dan bagian yang berganti bahasa.
-- FE-106 [P1] Uji tanggal lahir, akhir bulan dan kejadian dekat tengah malam di dua zona. Jangan menggeser tanggal kalender lewat konversi UTC. Tampilkan zona kejadian lintas wilayah.
-- FE-107 [P1] Dari daftar panjang buka detail lalu kembali. Pulihkan item, fokus dan posisi. W · Ulangi dengan Back, Forward dan pemulihan bfcache. Tandai halaman aktif.
-- FE-108 [P1] Cari kode persis, frasa, typo dan nol hasil. Hapus satu filter lalu semua. Reset halaman tidak valid dan tunjukkan logika gabungan, misalnya merah ATAU biru.
-- FE-109 [P1] Pada saran pencarian coba panah, Enter, Escape, Tab dan IME. Jangan submit di tengah komposisi. Opsi aktif terbaca dan Escape mempertahankan ketikan.
-- FE-110 [P1] Uji tooltip dengan fokus dan hover. Pindahkan pointer ke tooltip tanpa membuatnya hilang. Tutup via Escape. Gunakan popover untuk isi interaktif.
+- FE-101 [P1] W · Test reflow at 320 CSS px or in a 1280 CSS px viewport at 400% zoom. Limit two-way scrolling to content requiring a 2D layout, such as maps.
+- FE-102 [P1] W · For Latin prose, apply a line height of 1.5, paragraph spacing of 2em, letter spacing of 0.12em and word spacing of 0.16em simultaneously. Ensure all content and actions remain available.
+- FE-103 [P1] Enable system high contrast or `forced-colors` where available. Check boundaries, focus and selection without shadows or custom background colors.
+- FE-104 [P1] Try names twice the usual length, URLs without spaces, negative values, numbers in the billions, broken images and zero. Distinguish zero from an empty value.
+- FE-105 [P1] Test bidirectional text with Latin IDs and numbers in an RTL interface. Isolate mixed-direction runs. Check the document language and sections that switch languages.
+- FE-106 [P1] Test birth dates, month-end dates and events near midnight in two time zones. Prevent UTC conversion from shifting calendar dates. Show the time zone for cross-region events.
+- FE-107 [P1] Open details from a long list and return. Restore the item, focus and position. W · Repeat with Back, Forward and bfcache restoration. Mark the current page.
+- FE-108 [P1] Search for an exact code, a phrase, a typo and a query with no results. Clear one filter, then all. Reset invalid page numbers and show how filters combine, such as red OR blue.
+- FE-109 [P1] Test search suggestions with arrow keys, Enter, Escape, Tab and an IME. Prevent submission during composition. Announce the active option and preserve typed text on Escape.
+- FE-110 [P1] Test tooltips on focus and hover. Move the pointer onto the tooltip without dismissing it. Close with Escape. Use a popover for interactive content.
 
-## L · Tugas, transaksi dan data
+## L · Tasks, transactions and data
 
-- FE-111 [P1] Salin atau bagikan lalu tolak izin. Jangan mengumumkan sukses sebelum API berhasil. Berikan cara manual menyalin teks.
-- FE-112 [P1] Ubah jawaban awal dari halaman tinjauan. Pertahankan data yang masih valid dan tandai yang perlu diperiksa ulang. Jangan meminta data sama dua kali tanpa alasan.
-- FE-113 [P1] Uji pengguna baru dan kembali. Sediakan contoh dekat tugas pertama. Tur opsional dapat dilewati dan bantuan dapat dibuka ulang.
-- FE-114 [P1] C · Bandingkan dua produk pada unit dan periode sama. Ubah jumlah dan periksa pembulatan, biaya berulang, pilihan tambahan, total akhir, koreksi dan batal sebelum membayar.
-- FE-115 [P0] Untuk transaksi berisiko, simulasikan timeout setelah server mencatat transaksi. Tampilkan hasil belum pasti. Rekonsiliasi status dan pastikan perlindungan duplikasi sebelum retry. Tanpa bukti server, jangan nyatakan aman.
-- FE-116 [P1] Uji tabel dengan pembaca layar. Kaitkan header dan sel, umumkan urutan sortir. Gunakan grid interaktif hanya bila perlu navigasi sel dan uji keluar dari mode edit.
-- FE-117 [P1] Pilih satu halaman lalu ganti filter. Bedakan “25 di halaman ini” dari “semua 428 hasil”. Coba kegagalan parsial dan ulang hanya item gagal.
-- FE-118 [P1] Cocokkan sampel grafik dengan sumber termasuk nilai hilang dan negatif. Mulai batang dari nol. Sediakan simpulan dan tabel atau teks setara. Jangan menyambung celah tanpa penjelasan.
-- FE-119 [P1] Daftar virtual harus bisa mencapai akhir dan kembali lewat keyboard. Pertahankan fokus dan umumkan posisi serta total jika diketahui saat item dilepas dari tampilan.
-- FE-120 [P1] Pada impor atau unggah, uji jenis dan ukuran salah, batal satu file dan ulang satu file. Pada ekspor cocokkan filter, jumlah, zona, unit dan unduh ulang. Pisahkan validasi server bila ada.
+- FE-111 [P1] Start a copy or share action and deny permission. Announce success only after the API succeeds. Offer a manual way to copy text.
+- FE-112 [P1] Change an earlier answer from the review page. Preserve still-valid data and flag anything needing review. Avoid requesting the same data twice without a reason.
+- FE-113 [P1] Test new and returning users. Place an example near the first task. Let users skip optional tours and reopen help.
+- FE-114 [P1] C · Compare two products using the same units and time period. Change quantity and check rounding, recurring charges, add-ons, final total, corrections and cancellation before payment.
+- FE-115 [P0] For high-risk transactions, simulate a timeout after the server records the transaction. Show that the outcome is uncertain. Reconcile status and verify duplicate protection before retrying. Never claim safety without server evidence.
+- FE-116 [P1] Test tables with a screen reader. Associate headers with cells and announce sort order. Use an interactive grid only when cell navigation is necessary and test leaving edit mode.
+- FE-117 [P1] Select a page of items and change filters. Distinguish “25 on this page” from “all 428 results.” Test partial failure and retry only failed items.
+- FE-118 [P1] Check chart samples against the source, including missing and negative values. Start bars at zero. Provide a takeaway and an equivalent table or text. Explain any lines connecting gaps.
+- FE-119 [P1] Ensure keyboard users can reach the end of a virtualized list and return. When items leave the rendered view, preserve focus and announce position and total when known.
+- FE-120 [P1] For imports or uploads, test invalid types and sizes, cancel one file and retry one file. For exports, verify filters, counts, time zones, units and repeat downloads. Check server validation separately where applicable.
 
-## M · Gerak, media dan ketahanan
+## M · Motion, media and resilience
 
-- FE-121 [P1] Buka–tutup–buka, batalkan di tengah lalu coba durasi nol. Fokus, status, latar dan kunci gulir harus mengikuti aksi terakhir tanpa bergantung pada event akhir animasi.
-- FE-122 [P1] Uji drag, lepas di luar dan pembatalan. Sediakan operasi klik atau tap tanpa drag untuk tindakan yang tidak secara esensial memerlukan drag serta jalur keyboard terpisah.
-- FE-123 [P1] Untuk gerak otomatis nonesensial lebih dari lima detik berdampingan dengan konten lain, sediakan jeda, stop atau sembunyi. Hentikan rotasi carousel saat fokus masuk hingga pengguna memulai lagi.
-- FE-124 [P1] Pertahankan posisi baca saat data baru masuk. Izinkan jeda, stop, sembunyi atau pengaturan frekuensi pembaruan otomatis paralel nonesensial tanpa ambang lima detik.
-- FE-125 [P0] Hindari strobe. Sebagai batas konservatif NEki, jangan melebihi tiga kilatan dalam jendela satu detik termasuk efek berulang atau video. Hapus efek berisiko jika tak bisa dipastikan.
-- FE-126 [P1] Uji pemutar via keyboard, takarir sinkron dan deskripsi informasi visual penting. Mulai suara atas tindakan pengguna. Jika otomatis lebih dari tiga detik, beri kontrol jeda, stop atau volume independen.
-- FE-127 [P1] Putuskan koneksi saat menyunting. Pulihkan tanpa menghapus draf. Saat kembali online periksa konflik versi, kejadian terlewat atau ganda dan indikator kesegaran.
-- FE-128 [P0] Ganti akun dan logout di dua tab atau jendela. Pastikan cache, riwayat internal dan draf privat tidak bocor. Verifikasi hak akses pada lapisan tepercaya per operasi.
-- FE-129 [P1] Untuk sesi berbatas waktu, cek opsi mematikan, menyesuaikan, memperpanjang atau pengecualian. Pada jalur perpanjangan WCAG 2.2.1 beri ≥20 detik untuk merespons dan minimal sepuluh kesempatan.
-- FE-130 [P1] Untuk izin atau pelacakan berbasis persetujuan, periksa aktivitas sebelum memilih, setelah menolak dan setelah mencabut. Sediakan penolakan setara dan akses ulang pengaturan.
+- FE-121 [P1] Open, close and reopen, cancel midway, then try zero duration. Focus, state, backdrop and scroll lock must follow the last action independently of animation end events.
+- FE-122 [P1] Test dragging, dropping outside the target and cancellation. Offer a click or tap alternative unless dragging is essential, plus a separate keyboard path.
+- FE-123 [P1] For nonessential automatic motion lasting more than five seconds alongside other content, provide pause, stop or hide controls. Stop carousel rotation when focus enters until the user restarts it.
+- FE-124 [P1] Preserve reading position when new data arrives. For nonessential automatic updates alongside other content, let users pause, stop, hide or adjust frequency regardless of the five-second threshold.
+- FE-125 [P0] Avoid strobes. Apply NEki's conservative limit of three flashes in any one-second window, including looping effects and video. Remove risky effects if you cannot verify compliance.
+- FE-126 [P1] Test keyboard playback controls, synchronized captions and descriptions of essential visual information. Start audio on user action. If autoplay lasts more than three seconds, provide pause, stop or independent volume controls.
+- FE-127 [P1] Disconnect while editing. Recover without deleting drafts. On reconnect, check for version conflicts, missed or duplicate events and data freshness indicators.
+- FE-128 [P0] Switch accounts and sign out across two tabs or windows. Check for leaks from caches, internal history and private drafts. Verify authorization at a trusted layer for every operation.
+- FE-129 [P1] For timed sessions, check options to disable, adjust or extend the limit or verify an exception. Under the WCAG 2.2.1 extension option, allow ≥20 seconds to respond and at least ten opportunities to extend.
+- FE-130 [P1] For consent-based permissions or tracking, inspect activity before a choice, after refusal and after withdrawal. Make refusal equally accessible and let users reopen settings.
 
-## N · Arsitektur dan performa
+## N · Architecture and performance
 
-- FE-131 [P1] Petakan pemilik tiap state, misalnya draf lokal, akun bersama dan total turunan. Ubah item di detail lalu periksa daftar, ringkasan dan cache setelah refresh. Hindari dua salinan yang dapat ditulis sendiri.
-- FE-132 [P1] Uji dua editor mengubah objek sama. Simulasikan penolakan versi, misalnya `If-Match`. Pertahankan kedua sumber agar pengguna bisa memilih atau menggabungkan.
-- FE-133 [P1] Render kombinasi varian sibuk, berikon, teks panjang dan terkunci. Hilangkan keadaan mustahil seperti “berhasil” sekaligus “gagal” dari kontrak komponen.
-- FE-134 [P1] W · Ukur p75 lapangan per kelompok seluler dan desktop. Sasaran baik LCP ≤2,5 dtk, INP ≤200 ms dan CLS ≤0,1. Catat periode dan sampel. Hasil lab tidak membuktikan p75.
-- FE-135 [P1] Rekam mengetik, membuka menu dan sortir daftar besar. Laporkan input, waktu sampai perubahan terlihat dan pekerjaan terlama. Bandingkan dengan baseline pada perangkat dan beban sama.
-- FE-136 [P1] W · Telusuri pergeseran saat font, banner dan media masuk. Rekam elemen pemicu. Bandingkan CLS lab sebelum dan sesudah pada rute yang sama.
-- FE-137 [P1] W · Simulasikan aset versi lama hilang setelah deploy dan skrip pihak ketiga gagal. Pulihkan bagian terdampak tanpa loop muat ulang atau hilangnya draf.
-- FE-138 [P1] W · Tinjau cookie sesi, kebijakan CSP, tujuan redirect dan konten unggahan sesuai arsitektur. Periksa bukti konfigurasi server terpisah. Samarkan nilai rahasia dalam laporan.
-- FE-139 [P1] Uji shortcut saat mengetik dan saat fokus di luar input. Karakter tunggal harus bisa dimatikan, dipetakan ulang dengan modifier atau terbatas saat komponen fokus. Sediakan pemicu biasa.
-- FE-140 [P1] Untuk regresi berulang, buktikan kegagalan sebelum perbaikan. Gunakan tes per peran dan nama, stabilkan data, font serta waktu untuk snapshot. Jangan menerima baseline baru sebelum meninjau selisih.
+- FE-131 [P1] Map ownership of each piece of state, such as local drafts, shared accounts and derived totals. Edit an item in its detail view, then check the list, summary and cache after refresh. Avoid independently writable copies.
+- FE-132 [P1] Have two editors change the same object. Simulate a version rejection, for example via `If-Match`. Preserve both versions so users can choose or merge them.
+- FE-133 [P1] Render combinations of busy, icon, long-text and locked variants. Exclude impossible states such as simultaneous “success” and “failure” from the component contract.
+- FE-134 [P1] W · Measure field p75 separately for mobile and desktop. Good targets are LCP ≤2.5 s, INP ≤200 ms and CLS ≤0.1. Record the period and sample. Lab results cannot establish field p75.
+- FE-135 [P1] Record typing, opening a menu and sorting a large list. Report the input, time to visible change and longest task. Compare with the baseline on the same device under the same load.
+- FE-136 [P1] W · Trace layout shifts as fonts, banners and media load. Record the triggering elements. Compare lab CLS before and after changes on the same route.
+- FE-137 [P1] W · Simulate missing assets from a previous version after deployment and third-party script failures. Recover affected sections without reload loops or lost drafts.
+- FE-138 [P1] W · Review session cookies, CSP, redirect destinations and uploaded content as the architecture warrants. Check server configuration evidence separately. Redact secrets in reports.
+- FE-139 [P1] Test shortcuts while typing and with focus outside inputs. Allow users to disable single-character shortcuts or remap them with a modifier, or scope them to the focused component. Provide a standard control.
+- FE-140 [P1] For recurring regressions, demonstrate the failure before fixing it. Test by role and name and stabilize data, fonts and time for snapshots. Review differences before accepting a new baseline.
 
-## Dasar penilaian
+## Evaluation criteria
 
-[WCAG 2.2](https://www.w3.org/TR/WCAG22/) berlaku untuk web. [WCAG2ICT](https://www.w3.org/TR/wcag2ict-22/) adalah panduan informatif untuk nonweb. Pada native gunakan persyaratan OS dan target kontras internal yang setara untuk teks biasa, kecuali bukti ukuran besar tersedia. FE-083 menargetkan kontrol terlihat penuh, lebih ketat dari minimum [2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html). Periksa [ukuran target](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [Web Vitals](https://web.dev/articles/vitals), [profil animasi](https://web.dev/articles/animations-guide) dan [otorisasi](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) bila fitur terkait muncul.
+[WCAG 2.2](https://www.w3.org/TR/WCAG22/) applies to the web. [WCAG2ICT](https://www.w3.org/TR/wcag2ict-22/) provides informative guidance for non-web software. For native apps, follow OS requirements and equivalent internal contrast targets for normal text unless evidence supports large-text classification. FE-083 aims for full control visibility, exceeding the minimum in [2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html). Check [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), [Web Vitals](https://web.dev/articles/vitals), [animation profiling](https://web.dev/articles/animations-guide) and [authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) when relevant features appear.

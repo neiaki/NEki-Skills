@@ -1,63 +1,72 @@
 # NEki-Skills
 
-Kumpulan skill yang saya pakai di Codex dan Claude Code. Saya mulai dari frontend karena halaman yang kelihatan rapi masih bisa bikin orang bingung saat mau menyelesaikan tugas.
+Two skills I use in Codex and Claude Code to define what a product needs and check how its interface works.
 
-## Skills
-
-| Skill | Contoh permintaan | Hasil |
+| Skill | Example request | What you get |
 |---|---|---|
-| [`neki-frontend`](skills/neki-frontend/SKILL.md) | “Audit checkout ini. Coba bayar saat koneksi putus.” | Temuan berdasarkan dampak, bukti dan cara menguji perbaikannya. |
+| [`neki-prd`](skills/neki-prd/SKILL.md) | “Write an inventory app PRD and explain the architecture choice.” | A document covering actors, MVP scope, acceptance criteria, technology choices, and open decisions. |
+| [`neki-frontend`](skills/neki-frontend/SKILL.md) | “Audit checkout. What happens if the connection drops during payment?” | Findings ranked by impact, with evidence and steps to verify each fix. |
 
-## Instalasi
+## Installation
 
 ```bash
 git clone https://github.com/neiaki/NEki-Skills.git
 cd NEki-Skills
 ```
 
-Pilih lokasi sesuai agent. Salin seluruh folder agar referensi ikut terpasang. Jika skill sudah ada, periksa perubahan lokal sebelum memperbarui.
+Copy the entire folder for each skill you want. This keeps its references and other resources together. Check existing installations for local changes before updating. If both agents share a skill directory, copy the folders to that location once.
 
 ```bash
 # Codex
 mkdir -p ~/.codex/skills
-cp -R skills/neki-frontend ~/.codex/skills/
+cp -R skills/neki-prd skills/neki-frontend ~/.codex/skills/
 
 # Claude Code
 mkdir -p ~/.claude/skills
-cp -R skills/neki-frontend ~/.claude/skills/
+cp -R skills/neki-prd skills/neki-frontend ~/.claude/skills/
 ```
 
-Jika kedua agent berbagi folder skill, cukup salin sekali ke sumber bersama.
+## NEki PRD
 
-## Cara pakai
+> $neki-prd Write a PRD for a batik catalog on static hosting. Count the actors and explain whether we need a backend.
 
-Pilih BUILD untuk membuat, AUDIT untuk meninjau tanpa edit, atau FIX untuk memperbaiki. Scope S mencakup P0 yang tersentuh, M mencakup P0 dan bagian terkait, L mencakup seluruh matriks. Total 155 pemeriksaan termasuk 32 P0.
+> $neki-prd Update the inventory PRD to reject withdrawals that exceed the selected batch's balance. Preserve the existing technical decisions.
 
-> $neki-frontend FIX scope S. Perbaiki fokus tombol tutup tanpa mengubah tata letak.
+> $neki-prd Check the requirements, user flows, acceptance criteria, and ERD for contradictions. Leave all files unchanged.
 
-> $neki-frontend Rancang layar kasir untuk toko yang memakai pemindai barcode. Bandingkan dua susunan dan jelaskan pilihanmu.
+The agent inspects the project and looks for an active Product Requirements Document first. When you request a new PRD and none applies, it creates `docs/prd.md` at the project root. It preserves existing paths and capitalization such as `docs/PRD.md`. A review alone leaves files unchanged.
 
-> $neki-frontend Review halaman ini tanpa mengubah kode. Cari bagian yang terasa generik, lalu uji keyboard dan kondisi tanpa hasil.
+[PRD template](skills/neki-prd/assets/template.md) · [Architecture decisions](skills/neki-prd/references/architecture.md) · [Evaluation scenarios](skills/neki-prd/evals/scenarios.md)
 
-> $neki-frontend Audit form Laravel Blade dan Bootstrap ini. Pertahankan stack yang ada dan cek validasi server.
+## NEki Frontend
 
-> $neki-frontend Pilih cara membuat situs dokumentasi dengan 80 artikel Markdown untuk hosting statis. Bandingkan dua opsi dan jelaskan konsekuensinya.
+Choose BUILD to create an interface, AUDIT for a read-only review, or FIX to correct an issue. Scope S covers affected P0 checks, M covers applicable P0 checks and related sections, and L covers the full matrix. The checklist contains 155 checks, including 32 P0 requirements.
 
-> $neki-frontend Audit editor JavaFX ini. Uji simpan gagal, perubahan ukuran jendela dan navigasi keyboard.
+> $neki-frontend FIX scope S. Restore focus on the close button without changing the layout.
 
-Mulai dari [panduan utama](skills/neki-frontend/SKILL.md). Satu skill mencakup web, desktop native dan hybrid. Agen memilih aturan berdasarkan toolkit, tugas dan fitur layar.
+> $neki-frontend Design a checkout screen for a store that uses a barcode scanner. Compare two layouts and explain your choice.
 
-Skill ini tidak mensyaratkan bahasa, framework, runtime atau pustaka CSS tertentu. Pada proyek yang sudah ada, ikuti stack layar yang diubah. Untuk proyek baru, pertimbangkan hosting, konten dan interaktivitas. Misalnya, halaman portabel cukup dengan HTML/CSS, dokumentasi bisa memakai Astro, dan aplikasi transaksi bisa memakai template server atau framework aplikasi sesuai kebutuhan tim. Lihat [contoh web](skills/neki-frontend/references/adapter-web.md) dan [contoh desktop](skills/neki-frontend/references/adapter-desktop.md).
+> $neki-frontend Review this page without editing code. Identify generic design choices, then test keyboard navigation and empty search results.
 
-| Referensi | Isi |
+> $neki-frontend Audit this Laravel Blade and Bootstrap form. Keep the stack and check server-side validation.
+
+> $neki-frontend Choose an approach for a documentation site with 80 Markdown articles on static hosting. Compare two options and explain the trade-offs.
+
+> $neki-frontend Audit this JavaFX editor. Test save failure, window resizing, and keyboard navigation.
+
+Start with the [skill instructions](skills/neki-frontend/SKILL.md). The skill covers web, native desktop, and hybrid interfaces. Checks depend on the toolkit, task, and screen features.
+
+Keep the existing project's stack unless the user requests a change. For new projects, consider hosting, content, and interaction needs. A portable page may only need HTML and CSS. Astro may suit a documentation site. A transactional app may use server templates or an application framework the team already knows.
+
+| Reference | Coverage |
 |---|---|
-| [Aturan FE-001–140](skills/neki-frontend/references/rules-fe.md) | Pemeriksaan umum dan web |
-| [Adapter web](skills/neki-frontend/references/adapter-web.md) | Versi, rendering dan gaya |
-| [Adapter desktop](skills/neki-frontend/references/adapter-desktop.md) | FE-141–155 untuk native dan hybrid |
-| [Skenario evaluasi](skills/neki-frontend/evals/scenarios.md) | Empat prompt untuk mengevaluasi perilaku agen |
-| [Anti-AI-slop](skills/neki-frontend/references/anti-slop-banlist.md) | Contoh sebelum dan sesudah untuk visual, copy dan motion |
-| [Template QA](skills/neki-frontend/references/qa-audit-template.md) | Matriks uji, bukti per ID dan cara melaporkan pemeriksaan yang terhalang |
+| [Rules FE-001–140](skills/neki-frontend/references/rules-fe.md) | General and web checks |
+| [Web adapter](skills/neki-frontend/references/adapter-web.md) | Versions, rendering, and styling |
+| [Desktop adapter](skills/neki-frontend/references/adapter-desktop.md) | FE-141–155 for native and hybrid applications |
+| [Evaluation scenarios](skills/neki-frontend/evals/scenarios.md) | Four prompts for testing agent behavior |
+| [Anti-slop guide](skills/neki-frontend/references/anti-slop-banlist.md) | Before-and-after examples for visuals, copy, and motion |
+| [QA template](skills/neki-frontend/references/qa-audit-template.md) | Test matrix, per-ID evidence, and blocked checks |
 
-## Kebutuhan
+## Requirements
 
-Panduan bisa dibaca tanpa instalasi tambahan. [Pemindai](skills/neki-frontend/scripts/scan.py) dan [pemeriksa struktur](skills/neki-frontend/scripts/check.py) opsional memakai Python 3.9+ dengan pustaka standar. Audit interaksi memerlukan aplikasi yang bisa dijalankan di browser atau sistem operasi sasaran. Dari screenshot saja, agent hanya bisa menilai bagian yang terlihat.
+The Markdown guides need no additional software. The optional [scanner](skills/neki-frontend/scripts/scan.py) and [structure checker](skills/neki-frontend/scripts/check.py) use the Python 3.9+ standard library. Interaction testing requires a running application in a browser or on the target OS. Screenshots support visual findings only.
