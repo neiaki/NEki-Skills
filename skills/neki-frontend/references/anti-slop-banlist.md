@@ -2,6 +2,21 @@
 
 Tujuannya mendeteksi keputusan yang mengabaikan tugas. “Generasi” di sini adalah sebutan pola, bukan alat untuk menentukan siapa pembuat UI. Gunakan FE-002–010. Tunjukkan letak, akibat dan pembanding sebelum memberi Fail.
 
+## Art Direction Brief (1 halaman ringkas)
+
+Wajib sebelum menulis kode layar atau proyek UI baru. Tulis dalam rencana kerja, maksimal satu halaman. Tidak perlu menambah berkas proyek. Pada AUDIT gunakan brief yang ada sebagai konteks. Jangan menganggap brief yang tidak disertakan sebagai cacat produk.
+
+| Keputusan | Isi yang harus bisa dicek | Contoh untuk katalog kain |
+|---|---|---|
+| Visual thesis | Tugas, objek utama, satu ciri khas dan hal yang sengaja ditiadakan | Cocokkan motif lewat foto berulang pada skala sama. Hilangkan hero yang memotong pola. |
+| Palet + alasan | Pasangan permukaan/teks, aksen dan status. Sebut token atau warna, lalu ukur kontras hasil. | Putih netral dan tinta untuk menjaga warna kain. Aksen nila menandai pilihan bersama tanda centang. |
+| Pasangan font | Display, isi dan fallback. Boleh satu keluarga dengan peran berbeda. | Judul serif katalog, isi sans sistem, angka harga tabular. Coba nama motif tiga baris. |
+| Elevasi dan radius | Tetapkan aturan tepi, pemisah, bayangan dan pengecualian. | Foto bersudut siku untuk membandingkan sambungan, radius 6 unit untuk kontrol, bayangan hanya panel melayang. |
+| Karakter motion | Tujuan, tempo, pembatalan dan versi gerak minimum. | Pergantian motif memudar 140 ms. Pilihan terakhir menang, mode reduce langsung berubah. |
+| Referensi kepadatan | Sebut layar acuan, dua susunan yang dipertimbangkan dan apa yang harus terlihat bersama. | Seperti buku sampel, pilih dua kain berdampingan dengan harga per meter dibanding satu foto penuh. Pada 390px pertahankan dua cuplikan saat membandingkan. |
+
+Jangan salin contoh menjadi gaya bawaan. Sebut asumsi jika aset atau panduan merek belum ada. Setelah implementasi, bandingkan hasil dengan tesis pada ukuran sempit dan lebar. Jika satu detail khas menghalangi tugas, ubah detail itu dan catat buktinya.
+
 ## Larangan keras
 
 - Jangan menyajikan angka, logo, testimoni, badge verifikasi, hasil terminal, aktivitas pengguna atau status koneksi buatan sebagai fakta. Labeli simulasi di dekat contoh. Ganti dengan bukti terverifikasi sebelum rilis.

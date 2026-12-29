@@ -1,12 +1,12 @@
-# NEki · Checklist FE-001 hingga FE-155
+# Aturan FE-001–140
 
-Nama berkas mempertahankan 100 ID dasar. FE-101–140 memperluas skenario lintas platform dan web. FE-141–155 memeriksa desktop dan hybrid. Nomor adalah alamat pemeriksaan, bukan urutan pembangunan atau skor.
+Untuk desktop dan hybrid lanjutkan ke [FE-141–155](adapter-desktop.md). Untuk perilaku browser lihat [adapter web](adapter-web.md). Gunakan indeks ini untuk mengambil bagian terpilih.
 
-**Indeks** · A 001–010 konteks · B 011–020 warna · C 021–030 tipografi · D 031–040 komponen · E 041–050 layout · F 051–060 state · G 061–070 input · H 071–080 motion · I 081–090 akses · J 091–100 runtime · K 101–110 navigasi · L 111–120 transaksi · M 121–130 ketahanan · N 131–140 arsitektur · O 141–155 desktop. Cari judul bagian atau ID persis.
+**Indeks** · A 001–010 konteks · B 011–020 warna · C 021–030 tipografi · D 031–040 komponen · E 041–050 layout · F 051–060 state · G 061–070 input · H 071–080 motion · I 081–090 akses · J 091–100 runtime · K 101–110 navigasi · L 111–120 transaksi · M 121–130 ketahanan · N 131–140 arsitektur. Cari judul bagian atau ID persis.
 
 ## Cara memilih dan pengecualian
 
-P0 wajib, P1 prioritas perbaikan, P2 penyempurnaan. Penerapan = fitur yang ada × renderer × mode. Awalan W untuk web termasuk WebView, D untuk desktop termasuk host hybrid, H untuk jembatan hybrid. Penanda di tengah kalimat hanya membatasi bagian tersebut. M dan C di awal butir berarti Marketing dan Commerce. Tanpa awalan, gunakan padanan platform sesuai fitur. Judul bagian A–O hanya indeks.
+P0 wajib, P1 prioritas perbaikan, P2 penyempurnaan. Penerapan = fitur yang ada × renderer × mode. Awalan W untuk web termasuk WebView, D untuk desktop termasuk host hybrid, H untuk jembatan hybrid. Penanda di tengah kalimat hanya membatasi bagian tersebut. M dan C di awal butir berarti Marketing dan Commerce. Sebut tier dengan awalan “scope” agar tidak tertukar dengan mode Marketing. Tanpa awalan, gunakan padanan platform sesuai fitur. Judul bagian A–O hanya indeks.
 
 | Mode | Contoh pilihan dan pengecualian |
 |---|---|
@@ -38,7 +38,7 @@ Untuk mode campuran terapkan gabungan pemicu. Pengecualian satu mode tidak memba
 - FE-013 [P1] Bandingkan netral di dekat warna produk dan foto. Pilih netral sistem jika tint mengubah persepsi objek, misalnya pada editor foto.
 - FE-014 [P1] Matikan bayangan sementara. Jika batas input hilang, pulihkan melalui garis atau perbedaan permukaan yang lolos FE-081.
 - FE-015 [P1] Untuk sudut konsentris dengan inset seragam, coba radius dalam = maksimum dari 0 dan radius luar dikurangi inset. Contoh 16 dikurangi 6 menjadi 10. Periksa hasil pada zoom 200%.
-- FE-016 [P1] Muat dingin tiap tema yang didukung. Periksa frame awal, kontrol native, autofill, bayangan dan logo. Ganti tema lalu buka ulang sesuai kebijakan penyimpanan.
+- FE-016 [P1] Muat dingin tiap tema yang didukung. Periksa frame awal, kontrol native, autofill, bayangan dan logo. Ganti tema lalu buka ulang sesuai kebijakan penyimpanan. W · Cek juga `color-scheme` pada [adapter web](adapter-web.md).
 - FE-017 [P1] Pada teks di atas media, ukur area latar terburuk di tiap crop atau adegan. Jika FE-081 gagal, pindahkan teks atau beri lapisan kontras. Untuk video tak terprediksi gunakan alas stabil.
 - FE-018 [P1] Cadangkan rasio atau dimensi sebelum unduhan. Uji potret dan lanskap. Pertahankan wajah atau label penting, gunakan gambar utuh jika pemotongan menghilangkan informasi.
 - FE-019 [P2] Bandingkan aset dengan objek yang dijelaskan. Ganti ilustrasi stok yang tak membantu keputusan dengan contoh keluaran, diagram atau ruang kosong.
@@ -124,7 +124,7 @@ Untuk mode campuran terapkan gabungan pemicu. Pengecualian satu mode tidak memba
 
 ## I · Aksesibilitas dan bahasa
 
-- FE-081 [P0] Ukur kontras teks biasa ≥4,5:1, teks besar ≥3:1 (web 18pt atau 14pt tebal), dan isyarat nonteks esensial kontrol aktif atau grafik ≥3:1 terhadap warna sekitar. Dokumentasikan pengecualian.
+- FE-081 [P0] Ukur kontras teks biasa ≥4,5:1, teks besar ≥3:1 (web 18 pt = 24 CSS px atau 14 pt tebal = 18⅔ CSS px), dan isyarat nonteks esensial kontrol aktif atau grafik ≥3:1 terhadap warna sekitar. Dokumentasikan pengecualian.
 - FE-082 [P0] Hilangkan warna. Status, seri grafik, pilihan dan error harus masih berbeda melalui teks, pola, bentuk atau ikon bernama.
 - FE-083 [P0] Telusuri fokus maju dan mundur. Pertahankan indikator terlihat dan usahakan seluruh kontrol bebas dari header atau footer melekat. Jangan menghapus outline tanpa pengganti.
 - FE-084 [P0] Selesaikan alur dengan keyboard sesuai pola kontrol. Hanya modal menahan fokus. Uji batal, pemulihan fokus ke pemicu atau penerus logis, dan akses keluar dari panel nonmodal.
@@ -145,8 +145,8 @@ Untuk mode campuran terapkan gabungan pemicu. Pengecualian satu mode tidak memba
 - FE-096 [P1] W · Untuk halaman publik, periksa HTML awal, judul unik, deskripsi, canonical, favicon, pratinjau berbagi dan data terstruktur yang relevan. Jangan membuka indeks halaman privat.
 - FE-097 [P1] Uji tujuan hilang, komponen gagal dan jaringan putus. Isolasi kegagalan dan sediakan jalan pulih tanpa reload berulang.
 - FE-098 [P1] Untuk laporan atau struk, pratinjau dua halaman pada ukuran kertas tujuan. Hilangkan navigasi, pertahankan header, unit dan total. Jangan pisahkan label dari nilai.
-- FE-099 [P0] Jalankan tes terkait, pemeriksaan tipe, lint dan build rilis yang tersedia. Periksa log runtime, console serta permintaan tak terduga. Pisahkan regresi baru dari masalah awal dan laporkan hambatan.
-- FE-100 [P0] Uji alur utama dan pemulihan dengan matriks QA sesuai renderer, tema, ukuran, keyboard dan gerak. Perbaiki P0/P1 dalam lingkup implementasi lalu ulangi kasus gagal dan regresi terkait.
+- FE-099 [P0] Ikuti [cakupan QA](qa-audit-template.md). Jalankan pemeriksaan proyek sesuai tier dan izin. Dalam AUDIT baca bukti yang tersedia dan hindari perintah yang menulis. Periksa log runtime, console serta permintaan tak terduga. Pisahkan regresi baru dari masalah awal dan laporkan hambatan.
+- FE-100 [P0] Uji alur utama dan pemulihan dengan matriks QA sesuai tier, renderer, tema, ukuran, keyboard dan gerak. Dalam BUILD/FIX perbaiki P0/P1 dalam lingkup lalu uji ulang. Dalam AUDIT laporkan tanpa edit.
 
 ## K · Akses dan navigasi
 
@@ -199,69 +199,6 @@ Untuk mode campuran terapkan gabungan pemicu. Pengecualian satu mode tidak memba
 - FE-138 [P1] W · Tinjau cookie sesi, kebijakan CSP, tujuan redirect dan konten unggahan sesuai arsitektur. Periksa bukti konfigurasi server terpisah. Samarkan nilai rahasia dalam laporan.
 - FE-139 [P1] Uji shortcut saat mengetik dan saat fokus di luar input. Karakter tunggal harus bisa dimatikan, dipetakan ulang dengan modifier atau terbatas saat komponen fokus. Sediakan pemicu biasa.
 - FE-140 [P1] Untuk regresi berulang, buktikan kegagalan sebelum perbaikan. Gunakan tes per peran dan nama, stabilkan data, font serta waktu untuk snapshot. Jangan menerima baseline baru sebelum meninjau selisih.
-
-## O · Desktop native dan host hybrid
-
-- FE-141 [P0] D · Jalankan UI di toolkit atau shell sebenarnya. Periksa nama, peran, nilai, aksi dan urutan fokus pada pohon aksesibilitas OS termasuk kontrol custom. Screenshot atau DOM saja tidak membuktikannya.
-- FE-142 [P0] D · Saat operasi berat disimulasikan tiga detik, pindahkan jendela dan aktifkan Batal bila tersedia. Jaga event loop responsif. Tutup jendela saat menunggu dan abaikan hasil untuk view yang sudah tidak ada.
-- FE-143 [P0] D · Pada dokumen berubah, coba tutup jendela dan keluar aplikasi. Uji Simpan, Buang, Batal atau pemulihan autosave. Gagalkan simpan dan pastikan isi serta versi sebelumnya tetap aman.
-- FE-144 [P1] D · Uji ukuran minimum, normal, maksimum lalu restore. Pindahkan splitter ke kedua batas. Tombol tutup, aksi utama dan isi panel tetap terjangkau.
-- FE-145 [P1] D · Coba skala tampilan 100%, 150%, 200% atau padanan OS yang didukung. Pindahkan jendela antarmonitor. Periksa teks, ketajaman ikon, koordinat pointer dan posisi popup.
-- FE-146 [P1] D · Buka ulang setelah monitor dilepas atau resolusi menyusut. Batasi posisi tersimpan ke area kerja yang tersedia. Bilah judul dan dialog dapat dicapai.
-- FE-147 [P1] D · Uji menu, shortcut dan menu konteks untuk perintah sama. Cocokkan status enabled dengan seleksi dan gunakan konvensi Ctrl atau Command OS. Uji Undo dan Redo saat editor teks fokus.
-- FE-148 [P1] D · Buka dua dokumen. Uji dialog milik jendela kedua, Escape dan perpindahan aplikasi. Fokus kembali ke pemilik yang benar. Modal dokumen tidak boleh memblokir dokumen lain tanpa alasan.
-- FE-149 [P1] D · Uji pemilih berkas native dengan batal, nama non-ASCII, lokasi hanya baca, file hilang dan timpa. Pertahankan path pilihan terakhir hanya bila diizinkan.
-- FE-150 [P1] D · Uji pembukaan file lewat menu dan drop, termasuk format salah dan banyak file. Sampaikan hasil per file dan jangan jalankan konten dari file sebagai perintah.
-- FE-151 [P1] D · Uji perubahan tema, ukuran teks dan pengurangan animasi OS saat aplikasi berjalan atau setelah restart sesuai dukungan. Jika preferensi gerak tak tersedia, gunakan opsi aplikasi atau UI statis.
-- FE-152 [P1] D · Uji paket rilis dari direktori kerja berbeda dan profil pengguna baru. Pastikan aset, font, resource terjemahan serta plugin ditemukan tanpa direktori pengembangan.
-- FE-153 [P0] H · Batasi perintah host dan izin per jendela. Validasi payload di host. Dalam fixture lokal, pastikan perintah di luar izin ditolak walau kontrol UI tidak digunakan.
-- FE-154 [P1] H · Jalankan WebView terpaket pada OS target. Uji fokus menyeberang host, pintasan ganda, tautan eksternal dan koneksi host putus. Cegah dua eksekusi untuk satu shortcut.
-- FE-155 [P1] D · Uji tutup, sembunyikan ke tray bila ada, buka kembali dan keluar penuh. Pastikan worker, timer, lock berkas dan ikon tray berakhir sesuai kontrak.
-
-## Adapter web
-
-Baca hanya jalur yang cocok dengan layar. Pada monorepo, satu rute bisa berasal dari template server dan rute lain dari aplikasi klien. Periksa versi terpasang serta file yang digunakan, lalu uji keluaran di browser. Gunakan [pola widget APG](https://www.w3.org/WAI/ARIA/apg/patterns/) bila membuat kontrol nonstandar.
-
-### Cara halaman dihasilkan
-
-| Jalur dan bukti | Uji yang membedakan |
-|---|---|
-| HTML statis, generator dokumen, CMS · file keluaran dan konfigurasi publikasi | Buka halaman dalam langsung, uji aset dari subdirektori dan tautan relatif di hasil terbit. Jangan menambah proses hidrasi untuk konten statis. |
-| [Astro](https://docs.astro.build/en/concepts/islands/) · `astro.config.*`, `src/pages`, `.astro` | Bedakan prerender dan render per permintaan. Cek artikel dan navigasi dasar sebelum JS. Periksa kapan setiap island interaktif siap, misalnya `client:visible` pada galeri di luar layar. Uji tombol penting dengan jaringan lambat. Jangan mengasumsikan React. |
-| PHP biasa atau [Laravel Blade](https://laravel.com/docs/13.x/blade) · `composer.json`, rute, `resources/views`, `.blade.php` | Ikuti respons controller sampai form yang dirender. Kirim nilai invalid, periksa pesan per field dan pengisian ulang nilai aman. Jika Livewire memperbarui fragmen, pastikan fokus dan handler tidak hilang atau berlipat. Untuk Inertia periksa komponen klien aktual. |
-| Ruby on Rails · `Gemfile`, `config/routes.rb`, `app/views`, [Action View](https://guides.rubyonrails.org/action_view_overview.html) | Uji ERB atau template yang dipakai. Jika ada [Turbo](https://guides.rubyonrails.org/working_with_javascript_in_rails.html), bandingkan muat penuh dan penggantian frame, error form, Back dan inisialisasi ulang Stimulus. Satu klik harus tetap menghasilkan satu aksi. |
-| Python Django/Jinja, ASP.NET Razor, Java Thymeleaf, Go templates atau [Express dengan view engine](https://expressjs.com/en/guide/using-template-engines.html) | Temukan handler, layout, partial dan sumber aset. Coba teks panjang, escaping, pesan server dan kirim ulang setelah error. Jika server hanya API, telusuri konsumen UI. |
-| Angular, Vue/Nuxt, Svelte/SvelteKit, Ember, React, Solid atau komponen web | Periksa router, binding form dan siklus hidup sesuai pustaka. Masuk lewat tautan dalam, pindah rute dua kali, lalu kembali. Pastikan listener, fokus dan state tersinkron. FE-091 hanya pada bagian yang dihidrasi. |
-| [TanStack Start](https://tanstack.com/start/latest) · paket Start dan konfigurasi route/server | Bedakan Start dari penggunaan [Router](https://tanstack.com/router/latest) atau [Query](https://tanstack.com/query/latest) saja. Uji parameter URL invalid, loader lambat, batas error dan pemulihan Back. Untuk fungsi server periksa validasi dan otorisasi di server. Jika ada Query, periksa invalidasi cache setelah mutasi. |
-| [Next.js](https://nextjs.org/docs) · rute di `app/` atau `pages/` termasuk di `src/` | Pada App Router jaga rahasia di server dan letakkan `'use client'` di batas interaktif. Uji navigasi langsung dan sisi klien, fallback, data hilang dan error. Pertahankan Pages Router bila digunakan. |
-
-### Runtime, gaya dan komponen
-
-- **Server dan alat** · [Node.js](https://nodejs.org/en/about) dan [Bun](https://bun.sh/docs/runtime) adalah runtime. Express menangani HTTP dan dapat merender template. Periksa skrip, lockfile dan CI untuk membedakan alat instalasi, build, dev server dan runtime produksi. Misalnya proyek PHP yang memanggil Vite untuk CSS tetap dapat melayani halaman lewat PHP. Jangan mengharuskan Node pada hosting yang hanya menerima file statis.
-- **CSS biasa, Sass, CSS Modules atau desain internal** · Ikuti urutan stylesheet, cakupan selector, variabel, mixin dan layer yang dimuat. Uji dua komponen bersama agar gaya lokal tidak bocor. Gunakan properti logis dan state native bila cukup.
-- **[Bootstrap](https://getbootstrap.com/docs/5.3/customize/css-variables/), Bulma, Foundation atau utility CSS lain** · Periksa versi, tema dan impor. Untuk Bootstrap 5.3 telusuri variabel `--bs-*` atau sumber Sass. Uji [modal](https://getbootstrap.com/docs/5.3/components/modal/), collapse dan dropdown jika ada. Pastikan hanya satu pengendali JS mengelola tiap interaksi. Jangan menumpuk reset dari framework kedua.
-- **Komponen siap pakai** · Untuk Material UI, Angular Material, PrimeVue, Ant Design, Chakra, komponen internal atau padanan, ikuti API tema, slot dan overlay yang terpasang. Buka dialog dari menu lalu uji fokus, portal dan tema. Jangan mengganti pustaka demi menyamai contoh visual.
-- **Next.js khusus versi** · Untuk font ikuti loader proyek seperti `next/font`. Uji `not-found` dan batas error di App Router. Pada Next 16 `priority` deprecated. Untuk LCP pilih strategi gambar sesuai kebutuhan, jangan gabungkan preload dengan loading atau fetchPriority pada gambar sama. Periksa `sizes` dan dimensi induk untuk `fill`. Jalankan lint terpisah sesuai proyek. [Image](https://nextjs.org/docs/app/api-reference/components/image) · [Next 16](https://nextjs.org/docs/app/guides/upgrading/version-16).
-- **Tailwind v3** · Baca `tailwind.config.*`, `content`, `theme.extend`, plugin dan CSS `@tailwind`. Bila proyek memetakan `background` ke `hsl(var(--background))`, pastikan nilai variabel berisi kanal yang cocok. Jangan bungkus token warna lengkap dua kali. [Tema v3](https://v3.tailwindcss.com/docs/theme).
-- **Tailwind v4** · Cek `@import "tailwindcss"`, `@theme` dan CSS global. Untuk alias yang merujuk variabel lain, contoh `@theme inline { --color-surface: var(--surface) }`. Definisikan `--surface` per tema. Konfigurasi JS lama perlu dimuat eksplisit dengan `@config` bila dipakai. Pada kedua versi uji class hasil build produksi, gunakan peta class lengkap untuk varian dinamis. [Tema v4](https://tailwindcss.com/docs/theme) · [Migrasi](https://tailwindcss.com/docs/upgrade-guide).
-- **shadcn/ui** · Baca `components.json`, alias, `tailwind.css`, `cssVariables` dan sumber primitive lokal. Konfigurasi Tailwind kosong pada v4 bisa valid. Jika variabel aktif, pasangkan `primary` dengan `primary-foreground` serta `popover` dengan `popover-foreground`. Jika tidak, pertahankan strategi kelas proyek. Periksa varian, portal, penamaan dialog dan pengembalian fokus setelah komposisi. Jangan menimpa komponen yang disesuaikan. [Konfigurasi](https://ui.shadcn.com/docs/components-json) · [Tema](https://ui.shadcn.com/docs/theming).
-
-## Adapter desktop
-
-Cari bukti di manifest **dan** kode yang membuat jendela. Gunakan contoh berikut hanya bila toolkit itu terpasang. Untuk toolkit lain temukan API ekuivalen dalam versi proyek. Uji FE-141–155 yang berlaku.
-
-| Bukti | Cara menerapkan |
-|---|---|
-| JavaFX · `pom.xml`, Gradle, FXML, `Application` | Ikuti kontrol, layout panes dan stylesheet JavaFX. Jalankan I/O di `Task` atau worker, terapkan hasil di JavaFX Application Thread. Periksa labelFor, fokus dan accessible text. [Task](https://openjfx.io/javadoc/21/javafx.graphics/javafx/concurrent/Task.html) |
-| Swing · `JFrame`, `JPanel` | Gunakan layout manager, UI defaults dan Action bersama. Kerja berat di SwingWorker, perbarui widget di Event Dispatch Thread. Uji mnemonic dan AccessibleContext. [EDT](https://docs.oracle.com/javase/tutorial/uiswing/concurrency/dispatch.html) |
-| C++ Qt · CMake, `QApplication`, Widgets atau QML | Ikuti layout dan palette/style proyek. Gunakan signals/slots dengan penerima GUI dan queued delivery lintas thread. Periksa lifetime penerima serta nama aksesibel kontrol custom. [Qt](https://doc.qt.io/qt-6/threads-qobject.html) |
-| Rust native · `Cargo.toml`, Slint, egui/eframe atau iced | Identifikasi event loop. Pada Slint kirim hasil dengan `invoke_from_event_loop` dan tangani jendela yang sudah hilang. Pada UI immediate mode, simpan state lintas frame dan jangan mulai ulang I/O pada setiap redraw. Uji integrasi aksesibilitas aktual. [Slint](https://docs.slint.dev/latest/docs/rust/slint/fn.invoke_from_event_loop) |
-| Python · [PySide/PyQt](https://doc.qt.io/qtforpython-6/), Tkinter atau GTK | Periksa binding toolkit, loop utama dan loader resource. Untuk Qt ikuti aturan GUI thread yang sama dengan Qt C++. Uji callback setelah jendela ditutup. |
-| C#/.NET · [WPF](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/), [WinUI](https://learn.microsoft.com/en-us/windows/apps/winui/winui3/) atau Avalonia | Periksa XAML atau view berbasis kode, binding, command dan resource tema. Uji perubahan nilai, validasi, status tombol dan navigasi fokus setelah penggantian view. |
-| Swift · [SwiftUI](https://developer.apple.com/documentation/swiftui) atau AppKit di macOS | Uji menu Command, dokumen aktif, aksi per jendela dan VoiceOver. Pastikan pintasan berlaku ke jendela yang benar. |
-| Dart · [Flutter desktop](https://docs.flutter.dev/platform-integration/desktop) atau Kotlin Compose Desktop | Uji resize tanpa kehilangan state, roda mouse, keyboard, semantik OS dan skala teks. Gunakan jalur D untuk UI toolkit meski menggambar kontrol sendiri. |
-| Tauri · `src-tauri`, `tauri.conf.*`, WebView | Cocokkan versi host dan plugin. Pada v2 periksa capabilities, izin per window/webview dan validasi payload command Rust di host. Bandingkan DOM browser dengan perilaku WebView paket. [Proses](https://v2.tauri.app/concept/process-model/) · [Capabilities](https://v2.tauri.app/security/capabilities/) |
-| Electron · main, preload, renderer | Periksa isolasi konteks, batas API preload dan validasi IPC di proses utama. Uji shortcut menu dan renderer agar tidak menjalankan perintah ganda. [Keamanan Electron](https://www.electronjs.org/docs/latest/tutorial/security) |
 
 ## Dasar penilaian
 
