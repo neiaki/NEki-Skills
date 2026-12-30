@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam ArrowColor #343840
+skinparam actorBorderColor #343840
+skinparam actorBackgroundColor #FFF4C9
+skinparam usecaseBackgroundColor #FFF4C9
+skinparam usecaseBorderColor #62583F
+skinparam stateBackgroundColor #FFF4C9
+skinparam stateBorderColor #62583F
+skinparam rectangleBackgroundColor white
+skinparam nodesep 24
+skinparam ranksep 45
+mainframe stm SM-01 Request
+[*] --> Pending
+Pending --> Approved : approve [reviewer]
+Pending --> Rejected : reject [reviewer]
+Approved --> [*]
+Rejected --> [*]
+@enduml

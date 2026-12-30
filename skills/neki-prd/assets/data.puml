@@ -1,0 +1,28 @@
+@startuml
+hide circle
+hide methods
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #FFFDF3
+skinparam classHeaderBackgroundColor #FFF0BF
+skinparam classBorderColor #635942
+skinparam ArrowColor #3D444B
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam linetype ortho
+mainframe class D01 Data model
+entity ITEM <<table>> {
+  * id : INTEGER <<PK>>
+  --
+  * sku : TEXT <<UK>>
+}
+entity ENTRY <<table>> {
+  * id : INTEGER <<PK>>
+  --
+  * item_id : INTEGER <<FK>>
+  * quantity : INTEGER
+}
+ITEM ||..o{ ENTRY
+@enduml

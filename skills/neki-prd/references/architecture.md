@@ -1,25 +1,35 @@
-# Choose an architecture from the requirements
+# Interview and architecture decisions
 
-## Decision process
+## Discovery in conversation
 
-1. **Define the task.** What must remain true after the user exits, reloads, switches devices, or submits the same action twice? Distinguish a concept demo, a read-only site, and an operational application.
-2. **Map constraints.** Record the platform, assets, content, who can make updates and how often, concurrent readers and writers, private access, data location, offline needs, integrations, hosting, budget, team skills, and known deadlines. Flag unknowns only when they affect the decision.
-3. **Assign responsibilities.** Identify what runs on the client, what a trusted layer must validate, what persists, the source of truth, and the recovery process. Separate build tools from the production runtime. A server that serves files may need no application backend.
-4. **Compare options that meet all mandatory constraints.** For an existing project, start with the option of keeping the current stack. For a new project, compare a simple viable option with its strongest alternative. If the user mandates a technology, compare options within that constraint. Avoid artificial alternatives and precise scores without supporting data.
-5. **Recommend one design.** Specify the frontend, backend, storage, and how to run them where relevant. Explain the reason for each choice, the costs it entails, and when to switch. If one key fact could change the choice, make a provisional recommendation with explicit “if … then …” branches. Describe the impact on users or the team without exposing private reasoning.
+Read back what is known from the brief and project. Separate observed code, owner decisions, assumptions and unanswered questions. Ask two or three related questions per round when possible. Wait after each round. Skip settled or irrelevant topics. Use the answers to narrow the next round.
 
-## How requirements change the choice
+- **First turn for a vague website.** Ask what a successful visit accomplishes, who uses and manages the service, and which pages are needed or how many the owner expects. Invite an example if the count is unknown. No stack names yet.
+- **Role walkthrough.** For coffee, ask who browses, orders, takes payment, prepares drinks, changes prices, handles cancellations and publishes updates. A customer, cashier, barista and owner are candidates. Split an employee role only when tasks or permissions differ. Ask whether customers use the software themselves. Confirm who operates it when closed. Capture prohibited actions and who covers absences.
+- **Pages.** Offer a numbered map derived from tasks. Count each distinct navigable screen once, including login if present. Group dynamic URLs by template. List dialogs, empty, loading and error states under the parent. Count a shared page once even when access varies. Ask the owner to reconcile any mismatch with their expected count. Confirm visitor-to-staff handoffs, stale data, duplicate actions and recovery.
+- **Outcome.** Ask for a real example from trigger to completion. Who performs and approves each step? What breaks today? What must ship first, what can wait, and how will success be measured?
+- **Operational rules.** Ask about data ownership, quantities, exceptions, permissions, audit needs, concurrent writers, integrations, privacy, recovery and failure tolerance. Ask what must work after a restart or network outage.
+- **Team.** Who will build and operate it? Which architectures have they shipped and what was hard to operate? Which languages, frameworks, runtimes and tools can they maintain today? Which are required or excluded? Never infer expertise from a sample, popularity, or a repository dependency. Check willingness to learn before introducing another ecosystem.
+- **Delivery.** Confirm devices, installation rights, hosting, data residency, managed services, budget, timeline and ongoing support where material. Ask about the consequence of a choice in plain language before naming a framework.
 
-| Evidence from the brief | Viable option | Alternative and when to switch |
-|---|---|---|
-| One-page portfolio opened directly from a file | HTML/CSS, local assets, and JavaScript as needed. No accounts or database. | A static site generator becomes useful when many pages share layouts or assets need processing at build time. |
-| Dozens of Markdown documentation articles on static hosting | Astro or another generator that fits the ecosystem and outputs static HTML. Consider content ownership, the publishing pipeline, and interactive components. | Choose a CMS with editorial workflows if nontechnical authors need to edit and approve content without Git. |
-| Dashboard demo with no live data | Build the UI with clearly labeled simulated data. Filter in memory if sufficient. | Add a data service only when shared data, access controls, or persistence require it. A table alone gives no reason to add an API. |
-| Internal CRUD application with sessions, validation, and a team experienced in PHP | One Laravel + Blade application with a database supported by the host. | Rails, Django, or another familiar stack may cost less in a different environment. Separate the API when independent clients or integration boundaries warrant it. |
-| Interactive editor with extensive local state | Use the project's UI toolkit for interactions. Assess SSR and routing based on direct links, SEO, and data ownership. | Consider a full-stack framework such as Next.js, Nuxt, or TanStack Start when server and client needs justify the complexity. |
-| Offline desktop application for one device | An OS-native or cross-platform toolkit, local storage, and backups. | Cross-device sync requires identity, conflict resolution rules, and disconnect tests. Changing the database alone leaves these needs unresolved. |
+For a coffee shop, first distinguish opening hours and a menu from orders and payment. If orders matter, ask who accepts an order and how a failed payment is reconciled. A reference to a familiar stack in an example does not settle these questions.
 
-These examples illustrate how to choose. They set no defaults. If a decision depends on version support, licensing, service pricing, or provider limits, check relevant manifests and official sources or mark the claim unverified. Avoid claims such as “faster” without measurements. A statement such as “one service can run on the existing PHP hosting plan” can be checked directly.
+## Selection in chat
+
+Filter candidates by hard constraints before comparing them. Resolve contradictions first. For example, clarify whether managed hosting delivers updates, holds live records, or both when offline writes are mandatory. Never assume permission to upload local data.
+
+Offer a small set of viable packages when there is a real choice. For each, cover UI, runtime, business logic, database, authentication, deployment, backups and maintenance as applicable. Explain omitted layers. Compare by the same criteria, including team learning cost and the failure that matters most. State one recommendation with a reason. If only one fits, explain it and ask for confirmation. Do not pad the shortlist.
+
+Ask which package the owner chooses and what they would change. If they mix components, check interoperability, operating responsibilities and trust boundaries before confirming the revised package. Resolve material gaps before writing. No response, a time limit, a preference for a language, or an example is not consent. Explicit delegation can settle selection once constraints are known. Record the selected package and its rationale only. Keep comparisons and paths not taken out of the PRD.
+
+## Filter the shortlist after discovery
+
+1. Preserve the existing project and team constraints. For a new website use an established framework by default. Plain HTML/CSS/JS alone requires an explicit opt-out. A framework can emit static files. Do not force a production JS process onto static hosting. For a non-web client choose a toolkit appropriate to the platform.
+2. When the owner is open to JS/TS, prioritize familiar, actively maintained choices. For content-led sites consider Astro. For integrated UI and server workflows consider Next.js with React, or Nuxt for Vue teams. For an existing API, consider Angular, Vue or React with an appropriate routing/framework layer. Distinguish Angular from legacy AngularJS. Distinguish React as a UI library from a full-stack framework. No separate service without an integration or operating need.
+3. Limit suggested JS/TS runtimes to Node.js and Bun. Distinguish build, package management and production runtime. Verify compatibility of the selected framework, database driver, deployment target and test tooling. Keep a mandated runtime even if outside this shortlist. Do not pitch another language to a JS-only team.
+4. Ask about data before recommending storage. Start with SQLite for single-device durable writes, PostgreSQL for shared transactions, or MySQL when familiar and supported by the host. Verify concurrency, backup and restore, data ownership and persistent storage. Omit a database for static content when updates fit the publishing workflow.
+5. Prefer documented, widely adopted options that fit the team. Check official maintenance status, concrete documentation for the required integration, support channels, deployment examples and local experience. Use the [Stack Overflow survey](https://survey.stackoverflow.co/2026/technology/data) as one dated adoption signal. Refresh evidence before making current claims. Rankings cannot establish compatibility. Avoid niche defaults and promises that a framework catches all errors. Specify type checks, build verification and runtime tests separately.
+6. For an offline single PC, explicitly ask whether hosting distributes updates or receives operational records. Verify cold start without internet, local assets, persistent data after an upgrade and recovery from disk loss.
 
 ## Technical evidence to include
 
@@ -31,4 +41,4 @@ These examples illustrate how to choose. They set no defaults. If a decision dep
 
 ## Trace a decision to an acceptance test
 
-The brief specifies one warehouse administrator and manual batch selection. A proposed rule against negative stock leads to requirement FR-04. In the test data, batch A holds three units and batch B holds seven. A request to withdraw four units from A must fail even though the total is ten. If two separate requests each withdraw two units from A, at most one may succeed. Tell the user the balance changed and ask them to select a batch again. If negative stock is allowed, revise the acceptance criteria and transaction design together.
+The brief specifies one warehouse administrator and manual batch selection. A proposed rule against negative stock leads to requirement FR-04. In the test data, batch A holds three units and batch B holds seven. A request to withdraw four units from A must fail even though the total is ten. If two separate requests each withdraw two units from A, exactly one should succeed when both are valid and storage is healthy. Tell the user the balance changed and ask them to select a batch again. If negative stock is allowed, revise the acceptance criteria and transaction design together.

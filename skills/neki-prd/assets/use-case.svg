@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="635" viewBox="0 0 1440 635" role="img" aria-labelledby="caption" lang="en">
+<title id="caption">Request portal</title>
+<rect width="100%" height="100%" fill="white"/>
+<rect x="12" y="12" width="1416" height="611" fill="none" stroke="#3a4350" stroke-width="2"/>
+<rect x="176" y="79" width="1088" height="518" fill="#fcfdfe" stroke="#37465a" stroke-width="2"/>
+<text x="720" y="48" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#1c2d40" text-anchor="middle">Request portal</text>
+<g data-source="Requester" data-target="Submit" data-kind="association"><path d="M119.00 350.00 L193 205 L225.00 205.00" fill="none" stroke="#33475b" stroke-width="2" />
+</g>
+<g data-source="Requester" data-target="Attach" data-kind="association"><path d="M119.00 350.00 L193 500 L225.00 500.00" fill="none" stroke="#33475b" stroke-width="2" />
+</g>
+<g data-source="Reviewer" data-target="Review" data-kind="association"><path d="M1321.00 350.00 L1247 205 L1215.00 205.00" fill="none" stroke="#33475b" stroke-width="2" />
+</g>
+<g data-source="Reviewer" data-target="Correct" data-kind="association"><path d="M1321.00 350.00 L1247 500 L1215.00 500.00" fill="none" stroke="#33475b" stroke-width="2" />
+</g>
+<g data-source="Submit" data-target="Validate" data-kind="include"><path d="M489.00 205.00 L588.00 205.00" fill="none" stroke="#33475b" stroke-width="2" stroke-dasharray="9 6"/>
+<path d="M573.66 212.10 L588.00 205.00 L573.66 197.90" fill="none" stroke="#33475b" stroke-width="2.4"/>
+<text x="540" y="190" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#1c2d40" text-anchor="middle">«include»</text>
+</g>
+<g data-source="Attach" data-target="Submit" data-kind="extend"><path d="M357.00 455.00 L357.00 250.00" fill="none" stroke="#33475b" stroke-width="2" stroke-dasharray="9 6"/>
+<path d="M364.10 264.34 L357.00 250.00 L349.90 264.34" fill="none" stroke="#33475b" stroke-width="2.4"/>
+<text x="424" y="360" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#1c2d40" text-anchor="middle">«extend»</text>
+</g>
+<g data-source="Correct" data-target="Review" data-kind="extend"><path d="M1083.00 455.00 L1083.00 250.00" fill="none" stroke="#33475b" stroke-width="2" stroke-dasharray="9 6"/>
+<path d="M1090.10 264.34 L1083.00 250.00 L1075.90 264.34" fill="none" stroke="#33475b" stroke-width="2.4"/>
+<text x="1150" y="360" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#1c2d40" text-anchor="middle">«extend»</text>
+</g>
+<g id="Submit"><ellipse cx="357" cy="205" rx="132" ry="45" fill="#fff4cc" stroke="#6a6046" stroke-width="1.8"/>
+<text x="357" y="212.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#1c2d40" text-anchor="middle">Submit request</text>
+</g>
+<g id="Attach"><ellipse cx="357" cy="500" rx="132" ry="45" fill="#fff4cc" stroke="#6a6046" stroke-width="1.8"/>
+<text x="357" y="507.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#1c2d40" text-anchor="middle">Attach evidence</text>
+</g>
+<g id="Validate"><ellipse cx="720" cy="205" rx="132" ry="45" fill="#fff4cc" stroke="#6a6046" stroke-width="1.8"/>
+<text x="720" y="212.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#1c2d40" text-anchor="middle">Validate contents</text>
+</g>
+<g id="Review"><ellipse cx="1083" cy="205" rx="132" ry="45" fill="#fff4cc" stroke="#6a6046" stroke-width="1.8"/>
+<text x="1083" y="212.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#1c2d40" text-anchor="middle">Review request</text>
+</g>
+<g id="Correct"><ellipse cx="1083" cy="500" rx="132" ry="45" fill="#fff4cc" stroke="#6a6046" stroke-width="1.8"/>
+<text x="1083" y="507.0" font-family="Arial, sans-serif" font-size="21" font-weight="400" fill="#1c2d40" text-anchor="middle">Request corrections</text>
+</g>
+<g id="Requester"><g transform="translate(90,350)" stroke="#29394a" stroke-width="2.5" fill="none" stroke-linecap="round"><circle cy="-37" r="15" fill="#fff4cc"/><path d="M0 -22V22M-29 0H29M-23 52L0 22L23 52"/></g>
+<text x="90" y="432" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1c2d40" text-anchor="middle">Requester</text>
+</g>
+<g id="Reviewer"><g transform="translate(1350,350)" stroke="#29394a" stroke-width="2.5" fill="none" stroke-linecap="round"><circle cy="-37" r="15" fill="#fff4cc"/><path d="M0 -22V22M-29 0H29M-23 52L0 22L23 52"/></g>
+<text x="1350" y="432" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#1c2d40" text-anchor="middle">Reviewer</text>
+</g>
+</svg>

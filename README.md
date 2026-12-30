@@ -4,7 +4,7 @@ Two skills I use in Codex and Claude Code to define what a product needs and che
 
 | Skill | Example request | What you get |
 |---|---|---|
-| [`neki-prd`](skills/neki-prd/SKILL.md) | “Write an inventory app PRD and explain the architecture choice.” | A document covering actors, MVP scope, acceptance criteria, technology choices, and open decisions. |
+| [`neki-prd`](skills/neki-prd/SKILL.md) | “Write an inventory app PRD and explain the architecture choice.” | A document covering actors, MVP scope, acceptance criteria, the agreed architecture, and release checks. |
 | [`neki-frontend`](skills/neki-frontend/SKILL.md) | “Audit checkout. What happens if the connection drops during payment?” | Findings ranked by impact, with evidence and steps to verify each fix. |
 
 ## Installation
@@ -34,9 +34,11 @@ cp -R skills/neki-prd skills/neki-frontend ~/.claude/skills/
 
 > $neki-prd Check the requirements, user flows, acceptance criteria, and ERD for contradictions. Leave all files unchanged.
 
-The agent inspects the project and looks for an active Product Requirements Document first. When you request a new PRD and none applies, it creates `docs/prd.md` at the project root. It preserves existing paths and capitalization such as `docs/PRD.md`. A review alone leaves files unchanged.
+The agent inspects the project and looks for an active Product Requirements Document first. For new projects it maps customer and operator roles, page counts, and workflows with you before asking about team experience and hosting. New websites use a framework unless you explicitly opt out. Compare feasible stacks in chat and confirm one design before drafting. The PRD records the decision and its rationale. If no active PRD applies, the agent creates `docs/prd.md` at the project root. It preserves existing paths and capitalization such as `docs/PRD.md`. A review alone leaves files unchanged.
 
-[PRD template](skills/neki-prd/assets/template.md) · [Architecture decisions](skills/neki-prd/references/architecture.md) · [Evaluation scenarios](skills/neki-prd/evals/scenarios.md)
+One system-wide Use Case Diagram maps all participating roles to shared goals on a single canvas. It shows mandatory and conditional behavior when justified by the requirements. A State Machine Diagram shows the events and permissions that can change a business object. Editable PlantUML templates are included alongside sequence and data models.
+
+[PRD template](skills/neki-prd/assets/template.md) · [Architecture decisions](skills/neki-prd/references/architecture.md) · [Deployment and release checks](skills/neki-prd/references/release.md) · [Diagram guidance](skills/neki-prd/references/diagrams.md) · [Evaluation scenarios](skills/neki-prd/evals/scenarios.md)
 
 ## NEki Frontend
 

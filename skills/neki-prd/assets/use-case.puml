@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam ArrowColor #343840
+skinparam actorBorderColor #343840
+skinparam actorBackgroundColor #FFF4C9
+skinparam usecaseBackgroundColor #FFF4C9
+skinparam usecaseBorderColor #62583F
+skinparam stateBackgroundColor #FFF4C9
+skinparam stateBorderColor #62583F
+skinparam rectangleBackgroundColor white
+skinparam nodesep 24
+skinparam ranksep 45
+left to right direction
+actor Requester
+actor Reviewer
+rectangle "Request portal" {
+ usecase "Submit request" as Submit
+ usecase "Validate contents" as Validate
+ usecase "Attach evidence" as Attach
+ usecase "Review request" as Review
+ usecase "Request corrections" as Correct
+}
+Requester -- Submit
+Requester -- Attach
+Review -- Reviewer
+Correct -- Reviewer
+Submit ..> Validate : <<include>>
+' Extension point: attachment step. Condition: requester selects a file.
+Attach ..> Submit : <<extend>>
+' Extension point: review decision. Condition: changes are needed.
+Correct ..> Review : <<extend>>
+@enduml

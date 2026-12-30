@@ -1,0 +1,45 @@
+@startuml
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam roundcorner 0
+skinparam sequence {
+ ParticipantBackgroundColor #FFF4C9
+ ParticipantBorderColor #62583F
+ ActorBackgroundColor #FFF4C9
+ ActorBorderColor #343840
+ LifeLineBorderColor #626871
+ LifeLineBackgroundColor #FFF4C9
+ ArrowColor #303742
+ GroupBorderColor #48515B
+ GroupHeaderBackgroundColor #F1F1EF
+ MessageAlign left
+}
+skinparam sequenceMessageAlign left
+mainframe sd S01 Submit adjustment
+actor Operator as A
+participant "form : Client" as B
+participant "service : Inventory" as S
+database "db : Ledger" as D
+A -> B : Confirm adjustment
+activate B
+B -> S : submit(item, quantity, key)
+activate S
+S -> D : Begin write and check key
+activate D
+D --> S : New key and current balance
+alt valid
+ S -> D : Record adjustment and commit
+ D --> S : Committed ID
+ S --> B : Receipt
+else invalid
+ S -> D : Roll back
+ D --> S : No change
+ S --> B : Rejection
+end
+deactivate D
+deactivate S
+B --> A : Show outcome
+deactivate B
+@enduml
