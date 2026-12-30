@@ -7,8 +7,6 @@ skinparam actorBorderColor #343840
 skinparam actorBackgroundColor #FFF4C9
 skinparam usecaseBackgroundColor #FFF4C9
 skinparam usecaseBorderColor #62583F
-skinparam stateBackgroundColor #FFF4C9
-skinparam stateBorderColor #62583F
 skinparam rectangleBackgroundColor white
 skinparam nodesep 24
 skinparam ranksep 45

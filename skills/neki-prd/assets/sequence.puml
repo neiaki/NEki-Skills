@@ -17,7 +17,7 @@ skinparam sequence {
  MessageAlign left
 }
 skinparam sequenceMessageAlign left
-mainframe sd S01 Submit adjustment
+mainframe sd S01 Submit adjustment (FR-01, AC-01 to AC-03)
 actor Operator as A
 participant "form : Client" as B
 participant "service : Inventory" as S
@@ -26,19 +26,41 @@ A -> B : Confirm adjustment
 activate B
 B -> S : submit(item, quantity, key)
 activate S
-S -> D : Begin write and check key
-activate D
-D --> S : New key and current balance
-alt valid
- S -> D : Record adjustment and commit
- D --> S : Committed ID
- S --> B : Receipt
-else invalid
- S -> D : Roll back
- D --> S : No change
- S --> B : Rejection
+S -> S : Check session and permission
+alt unauthorized
+ S --> B : Denied, no write
+else authorized
+ S -> D : Begin write and check key
+ activate D
+ D --> S : Key result and balance
+ alt new and valid
+  S -> D : Record adjustment and commit
+  D --> S : Committed ID
+  alt delivered
+   S --> B : Receipt
+  else connection interrupted
+   S ->x B : Receipt lost
+   B -> S : Retry with same payload and key
+   S -> S : Recheck session and permission
+   alt still authorized
+    S -> D : Match actor, key and payload
+    D --> S : Committed ID
+    S --> B : Original receipt, no second write
+   else session expired
+    S --> B : Sign in before retrying
+   end
+  end
+ else same actor, key and payload
+  S -> D : End without writing
+  D --> S : Original ID
+  S --> B : Original receipt
+ else invalid or conflicting
+  S -> D : Roll back
+  D --> S : No change
+  S --> B : Rejection
+ end
+ deactivate D
 end
-deactivate D
 deactivate S
 B --> A : Show outcome
 deactivate B

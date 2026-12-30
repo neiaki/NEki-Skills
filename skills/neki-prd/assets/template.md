@@ -32,7 +32,7 @@
 |---|---|---|---|---|
 | P-01 | «screen, role» | «action and restriction» | «next step and recovery» | «FR and AC IDs» |
 
-### Use Case Diagram
+### «System name»
 
 «Use only the system name as the diagram title and omit the corner tab and visible diagram ID. Embed one full-width diagram for the entire system, with all participating actors and shared goals. Link its full-size vector and editable source. State the system boundary, permissions, FR IDs and tests. Explain each mandatory inclusion, extension condition and extension point, or specialization in a caption when present.»
 
@@ -77,7 +77,9 @@
 
 ## 6. Agreed architecture
 
-**Decision** · «selected design, scope, who selected it or delegated the decision, and the constraints it satisfies»
+**Decision** · «selected design, scope and who selected it or delegated the decision»
+
+**Rationale** · «constraints satisfied and reasons for omitted layers. For a researched web choice, cite dated support evidence for the selected frameworks. Keep comparisons in chat.»
 
 | Responsibility | Selected component | Requirement and rationale | Operational impact or failure behavior |
 |---|---|---|---|
