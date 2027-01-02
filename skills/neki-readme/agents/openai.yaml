@@ -1,0 +1,4 @@
+interface:
+  display_name: "NEki README"
+  short_description: "Write a GitHub README grounded in the product"
+  default_prompt: "Use $neki-readme to show what this project does, how to try it, and its most useful screenshots."

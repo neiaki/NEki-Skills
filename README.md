@@ -1,64 +1,61 @@
 # NEki-Skills
 
-Two skills I use in Codex and Claude Code to define what a product needs and check how its interface works.
+Five skills for Codex and Claude Code. Use them separately to plan a product, check an interface, capture a team decision, inspect a skill, or explain a project to its first users.
 
-| Skill | Example request | What you get |
+| When you need to… | Use | What happens |
 |---|---|---|
-| [`neki-prd`](skills/neki-prd/SKILL.md) | “Write an inventory app PRD and explain the architecture choice.” | A document covering actors, MVP scope, acceptance criteria, the agreed architecture, and release checks. |
-| [`neki-frontend`](skills/neki-frontend/SKILL.md) | “Audit checkout. What happens if the connection drops during payment?” | Findings ranked by impact, with evidence and steps to verify each fix. |
+| Agree on what to build | [neki-prd](skills/neki-prd/SKILL.md) | The agent interviews you, compares viable technology choices in chat and records one decision in the PRD. |
+| Find a broken interaction | [neki-frontend](skills/neki-frontend/SKILL.md) | A read-only audit separates observed failures from checks that could not run. |
+| Check a skill before adopting an update | [neki-skill-audit](skills/neki-skill-audit/SKILL.md) | Trace what the skill requests, what changed and what remains unverified without running it. |
+| Stop repeating the same review comment | [neki-create-skill](skills/neki-create-skill/SKILL.md) | A recurring rule becomes a project-local skill with an example and a way to check it. |
+| Show someone why a project is worth trying | [neki-readme](skills/neki-readme/SKILL.md) | The README starts with a real task, a first result and relevant screenshots when available. |
 
 ## Installation
 
-```bash
-git clone https://github.com/neiaki/NEki-Skills.git
-cd NEki-Skills
-```
+Choose a skill and inspect its complete folder before copying it. For example, to use `neki-readme` in just one repository, copy its entire folder into your project at the location below. Keep the references and other resources together. Check for existing files before updating.
 
-Copy the entire folder for each skill you want. This keeps its references and other resources together. Check existing installations for local changes before updating. If both agents share a skill directory, copy the folders to that location once.
+| Host | Project location | First request |
+|---|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/neki-readme/` | `$neki-readme Review the opening of this README without editing it.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/neki-readme/` | `/neki-readme Review the opening of this README without editing it.` |
 
-```bash
-# Codex
-mkdir -p ~/.codex/skills
-cp -R skills/neki-prd skills/neki-frontend ~/.codex/skills/
+Start a session in the project and check the available skills. The example should return feedback in chat and leave the README unchanged. For personal use across projects, the corresponding user directories are `~/.agents/skills/` for Codex and `~/.claude/skills/` for Claude Code. If your agents already share a skill directory, keep one copy there.
 
-# Claude Code
-mkdir -p ~/.claude/skills
-cp -R skills/neki-prd skills/neki-frontend ~/.claude/skills/
-```
+## NEki Skill Audit
+
+> $neki-skill-audit Compare the two local copies in review/old and review/new for proofreading a single file. Report new permissions and missing evidence.
+
+Keep unreviewed copies outside agent discovery paths. The [inspection guide](skills/neki-skill-audit/references/inspection.md) covers instructions, helpers and access. A static review cannot guarantee safety. Recheck the exact copy after updates.
+
+## NEki Create Skill
+
+> $neki-create-skill Our coffee catalog uses approved pack shots. Turn that review rule into a Codex skill for this repo. Ask me about image limits first.
+
+The agent checks the catalog and asks what counts as an approved photo. If you agree on `roastery-catalog`, the result lives at `.agents/skills/roastery-catalog/SKILL.md` in the target project. The creator can be installed personally while the skills it writes stay local.
+
+Read the [coffee example](skills/neki-create-skill/references/coffee.md) and [scope checks](skills/neki-create-skill/references/trust.md). Project scope controls discovery. Review instructions before use because the agent can still have access to other tools.
+
+## NEki README
+
+> $neki-readme Rewrite this README for someone running the app for the first time. Show the queue on desktop and mobile if the repo has suitable screenshots.
+
+The agent verifies claims against the project, preserves important notices and checks the paths a reader will follow. A CLI can lead with sample output. A visual app can use a [screenshot table](skills/neki-readme/references/screenshots.md) with links to full-size images.
 
 ## NEki PRD
 
-> $neki-prd Write a PRD for a batik catalog on static hosting. Count the actors and explain whether we need a backend.
+> $neki-prd Plan a coffee shop site. Work out who takes orders and who can cancel them before choosing the stack.
 
-> $neki-prd Update the inventory PRD to reject withdrawals that exceed the selected batch's balance. Preserve the existing technical decisions.
+The agent finds the active PRD and preserves its path. For a new project it creates `docs/prd.md` after the main decisions are settled. New web projects default to JavaScript or TypeScript frameworks for the UI and any required backend. A full-stack framework can cover both. Existing stacks and explicit preferences take precedence.
 
-> $neki-prd Check the requirements, user flows, acceptance criteria, and ERD for contradictions. Leave all files unchanged.
-
-The agent inspects the project and looks for an active Product Requirements Document first. For new projects it maps customer and operator roles, page counts, and workflows with you before asking about team experience and hosting. New web projects default to established JavaScript or TypeScript frameworks for the UI and any required backend. One full-stack framework can cover both. Existing stacks and explicit preferences take precedence. For an open choice the agent researches current adoption and official documentation, then compares 2–4 viable designs in chat. If fewer qualify, it explains the constraint and asks how to proceed. Confirm or delegate the decision before drafting. The PRD records the decision and its rationale. If no active PRD applies, the agent creates `docs/prd.md` at the project root. It preserves existing paths and capitalization such as `docs/PRD.md`. A review alone leaves files unchanged.
-
-One system-wide Use Case Diagram maps all participating roles to shared goals on a single canvas. It shows mandatory and conditional behavior when justified by the requirements. A State Machine Diagram shows the events and permissions that can change a business object. Editable PlantUML templates are included alongside sequence and data models.
+For an open web choice, the agent checks adoption and official documentation, then compares 2–4 viable designs. If fewer qualify, it explains the constraint. A single use case diagram maps the actors and their goals. State diagrams cover meaningful business lifecycles.
 
 [PRD template](skills/neki-prd/assets/template.md) · [Architecture decisions](skills/neki-prd/references/architecture.md) · [Deployment and release checks](skills/neki-prd/references/release.md) · [Diagram guidance](skills/neki-prd/references/diagrams.md) · [Evaluation scenarios](skills/neki-prd/evals/scenarios.md)
 
 ## NEki Frontend
 
-Choose BUILD to create an interface, AUDIT for a read-only review, or FIX to correct an issue. Scope S covers affected P0 checks, M covers applicable P0 checks and related sections, and L covers the full matrix. The checklist contains 155 checks, including 32 P0 requirements.
+> $neki-frontend AUDIT checkout. What does the customer see if the connection drops after payment? Leave the code unchanged.
 
-> $neki-frontend FIX scope S. Restore focus on the close button without changing the layout.
-
-> $neki-frontend Design a checkout screen for a store that uses a barcode scanner. Compare two layouts and explain your choice.
-
-> $neki-frontend Review this page without editing code. Identify generic design choices, then test keyboard navigation and empty search results.
-
-> $neki-frontend Audit this Laravel Blade and Bootstrap form. Keep the stack and check server-side validation.
-
-> $neki-frontend Choose an approach for a documentation site with 80 Markdown articles on static hosting. Compare two options and explain the trade-offs.
-
-> $neki-frontend Audit this JavaFX editor. Test save failure, window resizing, and keyboard navigation.
-
-Start with the [skill instructions](skills/neki-frontend/SKILL.md). The skill covers web, native desktop, and hybrid interfaces. Checks depend on the toolkit, task, and screen features.
-
-Keep the existing project's stack unless the user requests a change. For new projects, consider hosting, content, and interaction needs. A portable page may only need HTML and CSS. Astro may suit a documentation site. A transactional app may use server templates or an application framework the team already knows.
+Choose BUILD to create an interface, AUDIT for a read-only review, or FIX to correct a defect. Scope S covers affected P0 checks, M adds the relevant sections, and L covers the full matrix. The checklist includes 155 checks with 32 P0 requirements. The agent uses the project's existing stack and distinguishes web, native desktop and hybrid interfaces.
 
 | Reference | Coverage |
 |---|---|
@@ -71,4 +68,4 @@ Keep the existing project's stack unless the user requests a change. For new pro
 
 ## Requirements
 
-The Markdown guides need no additional software. The optional [scanner](skills/neki-frontend/scripts/scan.py) and [structure checker](skills/neki-frontend/scripts/check.py) use the Python 3.9+ standard library. Interaction testing requires a running application in a browser or on the target OS. Screenshots support visual findings only.
+The Markdown guides need no additional software. PlantUML renders the included PRD diagram sources. The optional [frontend scanner](skills/neki-frontend/scripts/scan.py) and [structure checker](skills/neki-frontend/scripts/check.py) use the Python 3.9+ standard library. Testing interactions requires a running app in a browser or on the target OS.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "NEki Skill Audit"
+  short_description: "Inspect agent skills before installation or updates"
+  default_prompt: "Use $neki-skill-audit to inspect this skill without running or installing it and explain any adoption risks."

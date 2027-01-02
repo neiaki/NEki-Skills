@@ -1,0 +1,4 @@
+interface:
+  display_name: "NEki Create Skill"
+  short_description: "Turn project decisions into a repo-local skill"
+  default_prompt: "Use $neki-create-skill to turn one recurring workflow in this repository into a project-local skill."
